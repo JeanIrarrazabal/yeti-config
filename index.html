@@ -3,35 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>Yeti Config — Editor Móvil de Gist</title>
+  <title>Yeti Config — Editor y Simulador del Reloj de Benji</title>
   <style>
     :root {
-      --bg: #f4f6f9;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --border: #e2e8f0;
-      --border-focus: #cbd5e1;
-      --ink: #0f172a;
-      --ink-secondary: #334155;
-      --muted: #64748b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-subtle: #334155;
+      --border: #475569;
+      --border-focus: #38bdf8;
+      --ink: #f8fafc;
+      --ink-secondary: #cbd5e1;
+      --muted: #94a3b8;
       --brand: #0284c7;
-      --brand-hover: #0369a1;
-      --brand-active: #075985;
+      --brand-hover: #38bdf8;
+      --brand-active: #0284c7;
       --brand-ink: #ffffff;
-      --brand-soft: #e0f2fe;
-      --accent: #0ea5e9;
-      --success-bg: #f0fdf4;
-      --success-border: #bbf7d0;
-      --success-ink: #166534;
-      --error-bg: #fef2f2;
-      --error-border: #fecaca;
-      --error-ink: #991b1b;
-      --warn-bg: #fffbeb;
-      --warn-border: #fde68a;
-      --warn-ink: #92400e;
-      --radius: 12px;
-      --radius-sm: 8px;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --brand-soft: #0c4a6e;
+      --accent: #38bdf8;
+      --success-bg: #064e3b;
+      --success-border: #059669;
+      --success-ink: #34d399;
+      --error-bg: #7f1d1d;
+      --error-border: #f87171;
+      --error-ink: #fca5a5;
+      --warn-bg: #78350f;
+      --warn-border: #d97706;
+      --warn-ink: #fbbf24;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
       --space-1: 4px;
       --space-2: 8px;
       --space-3: 12px;
@@ -40,7 +40,7 @@
       --space-6: 24px;
       --space-8: 32px;
       --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --mono: "Courier New", Courier, monospace;
     }
 
     * {
@@ -54,7 +54,7 @@
       background: var(--bg);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 96px;
+      padding-bottom: 110px;
     }
 
     /* Header */
@@ -67,7 +67,7 @@
     }
 
     .header-inner {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
       padding: var(--space-4);
       display: flex;
@@ -84,17 +84,18 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background: var(--brand-soft);
-      color: var(--brand);
+      color: var(--accent);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
-      font-size: 18px;
+      font-weight: 800;
+      font-size: 20px;
       flex-shrink: 0;
+      border: 1px solid var(--border-focus);
     }
 
     .app-title {
@@ -106,13 +107,13 @@
 
     .app-subtitle {
       margin: 0;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
       font-family: var(--mono);
     }
 
     .app-subtitle a {
-      color: var(--brand);
+      color: var(--accent);
       text-decoration: none;
     }
 
@@ -128,12 +129,29 @@
 
     /* Layout Container */
     .container {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
       padding: var(--space-4);
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: var(--space-4);
+    }
+
+    @media (min-width: 850px) {
+      .container {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+      .sticky-aside {
+        position: sticky;
+        top: 96px;
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+      }
+      .span-full {
+        grid-column: 1 / -1;
+      }
     }
 
     /* Cards */
@@ -156,8 +174,11 @@
     .card-title {
       margin: 0;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
     }
 
     .card-desc {
@@ -169,8 +190,8 @@
     /* Buttons */
     .btn {
       font: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       padding: 10px 16px;
       border-radius: var(--radius-sm);
       border: 1px solid transparent;
@@ -179,7 +200,7 @@
       align-items: center;
       justify-content: center;
       gap: var(--space-2);
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
 
@@ -188,7 +209,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.4;
       cursor: not-allowed;
     }
 
@@ -204,38 +225,36 @@
 
     .btn-primary:hover:not(:disabled) {
       background: var(--brand-hover);
-    }
-
-    .btn-primary:active:not(:disabled) {
-      background: var(--brand-active);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.4);
     }
 
     .btn-secondary {
-      background: var(--surface);
-      color: var(--ink-secondary);
+      background: var(--surface-subtle);
+      color: var(--ink);
       border-color: var(--border);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-subtle);
+      background: #475569;
       border-color: var(--border-focus);
     }
 
     .btn-danger-ghost {
       background: transparent;
-      color: #dc2626;
+      color: #f87171;
       border-color: transparent;
-      padding: 8px 10px;
-      font-size: 13px;
+      padding: 6px 10px;
+      font-size: 12px;
     }
 
     .btn-danger-ghost:hover:not(:disabled) {
       background: var(--error-bg);
+      border-color: var(--error-border);
     }
 
     .btn-sm {
-      padding: 7px 12px;
-      font-size: 13px;
+      padding: 6px 12px;
+      font-size: 12px;
     }
 
     /* Form Controls */
@@ -245,7 +264,7 @@
       gap: var(--space-4);
     }
 
-    @media (min-width: 600px) {
+    @media (min-width: 550px) {
       .field-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -266,7 +285,7 @@
     }
 
     .field-item:focus-within {
-      border-color: var(--brand);
+      border-color: var(--border-focus);
       background: var(--surface);
     }
 
@@ -279,46 +298,46 @@
 
     .field-key {
       font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
       word-break: break-all;
     }
 
     .field-type {
       font-family: var(--mono);
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
     .input {
       width: 100%;
       font: inherit;
-      font-size: 15px;
+      font-size: 14px;
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .input:focus {
       outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
     }
 
     .input-mono {
       font-family: var(--mono);
-      font-size: 13px;
+      font-size: 12px;
     }
 
-    /* Array (versiculos) list editor */
+    /* Array list editor */
     .array-list {
       display: flex;
       flex-direction: column;
@@ -334,9 +353,9 @@
 
     .array-index {
       font-family: var(--mono);
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
-      min-width: 24px;
+      min-width: 20px;
       text-align: right;
     }
 
@@ -348,7 +367,7 @@
       border-top: 1px dashed var(--border);
     }
 
-    /* Inline Status Banner */
+    /* Status Banner */
     .status-box {
       padding: var(--space-3) var(--space-4);
       border-radius: var(--radius-sm);
@@ -366,8 +385,8 @@
 
     .status-box.info {
       background: var(--brand-soft);
-      border-color: #bae6fd;
-      color: #0369a1;
+      border-color: var(--border-focus);
+      color: var(--accent);
     }
 
     .status-box.success {
@@ -388,11 +407,11 @@
       color: var(--warn-ink);
     }
 
-    /* Collapsible Config Panel */
+    /* Collapsible Details */
     details.config-details summary {
       cursor: pointer;
-      font-weight: 600;
-      font-size: 14px;
+      font-weight: 700;
+      font-size: 13px;
       color: var(--ink-secondary);
       list-style: none;
       display: flex;
@@ -405,8 +424,8 @@
     }
 
     .config-body {
-      margin-top: var(--space-4);
-      padding-top: var(--space-4);
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -421,25 +440,26 @@
 
     /* JSON Preview */
     .json-preview {
-      background: #0f172a;
-      color: #e2e8f0;
+      background: #020617;
+      color: #38bdf8;
       font-family: var(--mono);
-      font-size: 12px;
-      padding: var(--space-4);
+      font-size: 11px;
+      padding: var(--space-3);
       border-radius: var(--radius-sm);
       overflow-x: auto;
       margin: 0;
-      max-height: 320px;
-      line-height: 1.45;
+      max-height: 200px;
+      line-height: 1.4;
+      border: 1px solid var(--border);
     }
 
-    /* Sticky Bottom Action Bar for Mobile */
+    /* Sticky Bottom Action Bar */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(15, 23, 42, 0.95);
       backdrop-filter: blur(8px);
       border-top: 1px solid var(--border);
       padding: var(--space-3) var(--space-4);
@@ -447,7 +467,7 @@
     }
 
     .bottom-bar-inner {
-      max-width: 760px;
+      max-width: 900px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -462,23 +482,326 @@
 
     .unsaved-indicator.dirty {
       color: var(--warn-ink);
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: var(--space-6);
+    /* Physical Yeti Smart Clock Hardware Widget */
+    .yeti-widget-card {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+      border: 2px solid var(--border-focus) !important;
+      position: relative;
+    }
+
+    .yeti-hardware-shell {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Touched head indicator */
+    .touch-indicator {
+      position: absolute;
+      top: -5px;
+      background: var(--warn-border);
+      color: var(--bg);
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      pointer-events: none;
+    }
+    .touch-indicator.active {
+      opacity: 1;
+    }
+
+    /* 3D Horns */
+    .yeti-shell-horn {
+      position: absolute;
+      top: 12px;
+      width: 28px;
+      height: 44px;
+      background: #e2e8f0;
+      border: 4px solid #cbd5e1;
+      box-shadow: inset -5px 0 10px rgba(0,0,0,0.15);
+      z-index: 1;
+    }
+
+    .yeti-shell-horn.left {
+      left: 30px;
+      transform: rotate(-22deg);
+      border-radius: 40px 10px 0 40px;
+    }
+
+    .yeti-shell-horn.right {
+      right: 30px;
+      transform: rotate(22deg);
+      border-radius: 10px 40px 40px 0;
+    }
+
+    /* Cute hairy fur crest */
+    .yeti-fur-crest {
+      position: absolute;
+      top: 16px;
+      width: 40px;
+      height: 15px;
+      background: #ffffff;
+      border-radius: 30px 30px 0 0;
+      z-index: 3;
+      box-shadow: 0 -2px 5px rgba(255,255,255,0.2);
+    }
+
+    /* Main Body of physical Yeti container */
+    .yeti-shell-body {
+      position: absolute;
+      bottom: 12px;
+      width: 154px;
+      height: 154px;
+      background: #f8fafc;
+      border: 5px solid #cbd5e1;
+      border-radius: 46px 46px 36px 36px;
+      box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1), 0 10px 25px rgba(0, 0, 0, 0.4);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 16px;
+      cursor: pointer;
+      transition: transform 0.1s ease;
+    }
+
+    .yeti-shell-body:active {
+      transform: scale(0.97);
+    }
+
+    /* Eyes */
+    .yeti-shell-eyes {
+      display: flex;
+      gap: 22px;
+      margin-bottom: 14px;
+      height: 16px;
+      align-items: center;
+    }
+
+    .yeti-shell-eye {
+      width: 14px;
+      height: 14px;
+      background: #0f172a;
+      border-radius: 50%;
+      position: relative;
+      transition: height 0.1s ease, border-radius 0.1s ease;
+    }
+
+    /* Blink & sleeping status */
+    .yeti-shell-eye.sleeping {
+      height: 3px;
+      border-radius: 2px;
+      background: #334155;
+      margin-top: 6px;
+    }
+
+    .yeti-shell-pupil {
+      width: 4px;
+      height: 4px;
+      background: #ffffff;
+      border-radius: 50%;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.1s ease;
+    }
+
+    /* Physical Bezel surrounding SSD1306 128x64 screen */
+    .oled-screen-bezel {
+      width: 126px;
+      height: 72px;
+      background: #18181b;
+      border: 5px solid #334155;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 2px 4px rgba(0,0,0,0.8);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .oled-screen-glass {
+      width: 100%;
+      height: 100%;
+      background: #000000;
+      border-radius: 6px;
+      padding: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    /* SSD1306 pixel emulation */
+    .ssd1306-screen {
+      width: 100%;
+      height: 100%;
+      color: #38bdf8;
+      text-shadow: 0 0 2px rgba(56, 189, 248, 0.9);
+      font-family: var(--mono);
+      font-size: 8px;
+      line-height: 1.15;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    .ssd1306-screen.inverted {
+      background: #38bdf8;
+      color: #000000;
+      text-shadow: none;
+    }
+
+    .ssd1306-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+      height: 10px;
+    }
+
+    /* Emulator controls */
+    .emu-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      margin-top: 12px;
+      gap: 6px;
+    }
+
+    .emu-btn {
+      flex: 1;
+      padding: 6px;
+      font-size: 11px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s ease;
+    }
+
+    .emu-btn:hover {
+      background: #475569;
+      border-color: var(--border-focus);
+    }
+
+    .emu-badge {
+      display: inline-block;
+      font-size: 10px;
+      background: #0369a1;
+      color: #e0f2fe;
+      padding: 1px 6px;
+      border-radius: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 1px solid var(--border-focus);
+    }
+
+    /* Char counter alert */
+    .char-counter {
+      font-family: var(--mono);
+      font-size: 11px;
       color: var(--muted);
-      font-size: 14px;
+      align-self: flex-end;
+      margin-top: -2px;
+      transition: color 0.15s ease;
+    }
+
+    .char-counter.error {
+      color: #f87171 !important;
+      font-weight: 700;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: var(--space-2) 0;
+    }
+
+    /* Switch Style */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 44px;
+      height: 24px;
+    }
+
+    .switch input { 
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: var(--surface-subtle);
+      transition: .3s;
+      border-radius: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: var(--brand-hover);
+      border-color: var(--border-focus);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    /* Game and testing utilities */
+    .dad-test-box {
+      border-top: 1px dashed var(--border);
+      margin-top: var(--space-3);
+      padding-top: var(--space-3);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
   </style>
-<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+</head>
 <body>
 
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-group">
-        <div class="brand-icon" aria-hidden="true">YC</div>
+        <div class="brand-icon" aria-hidden="true">YT</div>
         <div>
           <h1 class="app-title">yeti_config.json</h1>
           <p class="app-subtitle">
@@ -500,79 +823,163 @@
       <span id="status-text"></span>
     </div>
 
-    <!-- GitHub Token Configuration -->
-    <section class="card">
-      <details id="token-details" class="config-details" open>
-        <summary>
-          <span>Conexión con GitHub Gist (Token de Acceso)</span>
-          <span id="token-state-label" class="field-type">Sin configurar</span>
-        </summary>
-        <div class="config-body">
-          <p class="help-text">
-            Ingresa tu <strong>GitHub Personal Access Token</strong> con permiso de escritura en <code>Gists</code>. Se guarda únicamente de forma privada en el navegador de tu celular (<code>localStorage</code>) para que no tengas que escribirlo cada vez.
-          </p>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+    <!-- LEFT COLUMN: STICKY ASIDE SIMULATOR -->
+    <aside class="sticky-aside">
+      
+      <!-- Interactive Yeti Device Simulator -->
+      <section class="card yeti-widget-card">
+        <div class="card-header" style="margin-bottom: 5px;">
+          <div>
+            <h2 class="card-title" style="font-size: 14px; color: var(--accent);">Simulador SSD1306</h2>
+            <p class="card-desc" style="font-size: 11px;">Mímica exacta del firmware de Benji</p>
+          </div>
+          <span id="screen-mode-badge" class="emu-badge">Modo 0</span>
+        </div>
+
+        <div class="yeti-hardware-shell">
+          <div id="top-touch-alert" class="touch-indicator">¡TOQUE SUPERIOR!</div>
+          <div class="yeti-shell-horn left"></div>
+          <div class="yeti-shell-horn right"></div>
+          <div class="yeti-fur-crest"></div>
+          
+          <!-- Interactive Yeti shell body -->
+          <div class="yeti-shell-body" id="yeti-hardware-body" title="Toca la cabeza del Yeti para cambiar de modo">
+            <div class="yeti-shell-eyes">
+              <div class="yeti-shell-eye" id="yeti-eye-l"><div class="yeti-shell-pupil"></div></div>
+              <div class="yeti-shell-eye" id="yeti-eye-r"><div class="yeti-shell-pupil"></div></div>
+            </div>
+            
+            <!-- SSD1306 128x64 OLED Screen -->
+            <div class="oled-screen-bezel">
+              <div class="oled-screen-glass">
+                <div class="ssd1306-screen" id="ssd1306-display">
+                  <!-- Emulated lines -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emulator Control buttons -->
+        <div class="emu-controls">
+          <button type="button" id="btn-emu-prev" class="emu-btn" title="Modo anterior">&larr; Modo</button>
+          <button type="button" id="btn-emu-touch" class="emu-btn" style="background: var(--warn-bg); border-color: var(--warn-border);" title="Simula toque táctil superior (TTP223)">
+            Touch Head 👆
+          </button>
+          <button type="button" id="btn-emu-next" class="emu-btn" title="Siguiente modo">Modo &rarr;</button>
+        </div>
+
+        <!-- Simulator clock time tester -->
+        <div class="dad-test-box">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="help-text" for="emu-time-slider">Simular Hora:</label>
+            <span id="emu-time-label" style="font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent);">14:30</span>
+          </div>
+          <input type="range" id="emu-time-slider" min="0" max="1439" value="870" style="width: 100%; accent-color: var(--accent);">
+          
+          <div class="toggle-container" style="margin-top: 4px;">
+            <span class="help-text">Simular temperatura:</span>
+            <input type="number" id="emu-temp" class="input" style="width: 65px; padding: 3px 6px; font-size: 11px;" value="23" step="1">
+          </div>
+        </div>
+
+        <!-- Dad instant remote message tester -->
+        <div class="dad-test-box">
+          <span class="help-text" style="font-weight: 700; color: var(--accent);">Simular Mensaje Remoto de Papá</span>
+          <div style="display: flex; gap: 6px; margin-top: 4px;">
+            <input type="text" id="dad-message-input" class="input" placeholder="Mensaje instantáneo..." style="font-size: 12px; padding: 6px 10px;" value="¡Hola Benji, te amo!">
+            <button type="button" id="btn-send-dad-msg" class="btn btn-primary btn-sm">Enviar</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Connection Token Storage -->
+      <section class="card">
+        <details id="token-details" class="config-details">
+          <summary>
+            <span>GitHub Gist Token</span>
+            <span id="token-state-label" class="field-type">Sin configurar</span>
+          </summary>
+          <div class="config-body">
+            <p class="help-text">
+              Ingresa tu <strong>GitHub Token (con permiso Gists)</strong> para subir cambios en vivo directamente desde tu celular.
+            </p>
             <input
               type="password"
               id="github-token-input"
               class="input input-mono"
-              style="flex: 1; min-width: 220px;"
-              placeholder="ghp_... o github_pat_..."
+              placeholder="ghp_..."
               autocomplete="off"
             >
-            <button type="button" id="btn-save-token" class="btn btn-secondary">
-              Guardar Token
-            </button>
-            <button type="button" id="btn-clear-token" class="btn btn-danger-ghost">
-              Borrar
-            </button>
+            <div style="display: flex; gap: 8px; margin-top: 4px;">
+              <button type="button" id="btn-save-token" class="btn btn-secondary btn-sm" style="flex: 1;">Guardar</button>
+              <button type="button" id="btn-clear-token" class="btn btn-danger-ghost btn-sm">Borrar</button>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
+              <label for="gist-id-input" class="help-text">Gist ID:</label>
+              <input
+                type="text"
+                id="gist-id-input"
+                class="input input-mono"
+                style="font-size: 11px; padding: 4px 8px;"
+                value="270fa9b8799e4b98676a1b37f29e6d66"
+              >
+            </div>
           </div>
-          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;">
-            <label for="gist-id-input" class="help-text" style="min-width: 60px;">Gist ID:</label>
-            <input
-              type="text"
-              id="gist-id-input"
-              class="input input-mono"
-              style="flex: 1;"
-              value="270fa9b8799e4b98676a1b37f29e6d66"
-            >
+        </details>
+      </section>
+    </aside>
+
+    <!-- RIGHT COLUMN: CONFIGURATION VARIABLES -->
+    <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+      
+      <!-- Safe OLED character configuration panel -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Configuración del Yeti de Benji</h2>
+            <p class="card-desc">
+              Edita los valores cuidando no exceder los límites físicos del hardware SSD1306.
+            </p>
           </div>
         </div>
-      </details>
-    </section>
 
-    <!-- Dynamic Variables Form -->
-    <section class="card">
-      <div class="card-header">
-        <div>
-          <h2 class="card-title">Variables de Configuración</h2>
-          <p class="card-desc">
-            Edita cualquier valor manteniendo intactos los nombres de las variables y sus tipos de datos originales.
-          </p>
-        </div>
-      </div>
-
-      <form id="dynamic-form" novalidate>
-        <div id="fields-container" class="field-grid"></div>
-      </form>
-    </section>
-
-    <!-- New Variable Optional Adder (in case user adds variables to JSON) -->
-    <section class="card">
-      <details class="config-details">
-        <summary>
-          <span>Ver / Copiar JSON resultante</span>
-          <span class="field-type">JSON</span>
-        </summary>
-        <div class="config-body">
-          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-            <p class="help-text">Vista previa en vivo de <code>yeti_config.json</code> con formato validado.</p>
-            <button type="button" id="btn-copy-json" class="btn btn-secondary btn-sm">Copiar JSON</button>
+        <!-- Firmware Text Sanitizer Switch -->
+        <div style="background: var(--surface-subtle); border-radius: var(--radius-sm); padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4); border: 1px solid var(--border);">
+          <div class="toggle-container">
+            <div>
+              <span style="font-size: 13px; font-weight: 700; color: var(--accent); display: block;">Sanitizar caracteres especiales</span>
+              <span class="help-text">Convierte acentos automáticamente (á &rarr; a, ñ &rarr; n, quita ¡¿) para evitar fallos de codificación en el OLED.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="chk-sanitize" checked>
+              <span class="slider"></span>
+            </label>
           </div>
-          <pre id="json-preview" class="json-preview"></pre>
         </div>
-      </details>
-    </section>
+
+        <form id="dynamic-form" novalidate>
+          <div id="fields-container" class="field-grid"></div>
+        </form>
+      </section>
+
+      <!-- View JSON preview -->
+      <section class="card">
+        <details class="config-details">
+          <summary>
+            <span>Ver yeti_config.json</span>
+            <span class="field-type">JSON</span>
+          </summary>
+          <div class="config-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+              <p class="help-text">Vista previa estructurada con formato para tu ESP32.</p>
+              <button type="button" id="btn-copy-json" class="btn btn-secondary btn-sm">Copiar JSON</button>
+            </div>
+            <pre id="json-preview" class="json-preview"></pre>
+          </div>
+        </details>
+      </section>
+    </div>
   </main>
 
   <!-- Sticky Save Footer -->
@@ -592,7 +999,29 @@
       const STORAGE_TOKEN_KEY = "yeti_gh_pat_token";
       const STORAGE_GIST_KEY = "yeti_gh_gist_id";
 
-      // Exact initial JSON provided by the user
+      // Enforced character limits and custom placeholders to prevent ESP32 memory/layout overflows
+      const FIELD_LIMITS = {
+        "nombre": { max: 12, placeholder: "Benji" },
+        "mensaje": { max: 28, placeholder: "Mensaje instantáneo" },
+        "hora_despertar": { max: 5, placeholder: "07:00" },
+        "msg_despertar": { max: 18, placeholder: "A levantarse!" },
+        "hora_estudio": { max: 5, placeholder: "16:30" },
+        "msg_estudio": { max: 18, placeholder: "A estudiar!" },
+        "pomodoro_minutos": { max: 3, placeholder: "25" },
+        "hora_devocional": { max: 5, placeholder: "20:30" },
+        "msg_devocional": { max: 18, placeholder: "Tiempo con Dios" },
+        "versiculos": { max: 50, placeholder: "Ej: Salmo 23:1 El Senor..." },
+        "hora_dormir": { max: 5, placeholder: "21:30" },
+        "msg_dormir": { max: 18, placeholder: "A dormir Benji!" },
+        "evento1_nombre": { max: 15, placeholder: "Mi Cumpleanos" },
+        "evento1_fecha": { max: 8, placeholder: "DD-MM-YY" },
+        "evento2_nombre": { max: 15, placeholder: "Vacaciones" },
+        "evento2_fecha": { max: 8, placeholder: "01-12-26" },
+        "evento3_nombre": { max: 15, placeholder: "Torneo Gamer" },
+        "evento3_fecha": { max: 8, placeholder: "10-08-26" }
+      };
+
+      // Exact initial JSON matching ESP32 variables structure
       const INITIAL_CONFIG = {
         "nombre": "Benji",
         "mensaje": "",
@@ -610,10 +1039,7 @@
           "Prov 3:5 Confia en el Senor",
           "Salmo 27:1 El Senor es mi luz",
           "1 Cor 16:13 Mantente firme",
-          "Salmo 46:1 Dios es nuestro refugio",
-          "Rom 8:31 Si Dios con nosotros quien contra nosotros",
-          "Fil 4:6 Por nada esteis afanosos",
-          "Salmo 119:105 Lampara es tu palabra"
+          "Salmo 46:1 Dios es nuestro refugio"
         ],
         "hora_dormir": "21:30",
         "msg_dormir": "A dormir Benji!",
@@ -630,21 +1056,52 @@
       let originalTypes = {};
       let isDirty = false;
 
+      // Simulated state for the SSD1306 OLED screen
+      let currentMode = 0; // Modes 0 to 6
+      let simulatedTime = 870; // 14:30 in minutes (14 * 60 + 30)
+      let simulatedTemp = 23;
+      let blinkState = true;
+      let blinkTimer = null;
+      let activeDadAlert = null; // Remote father message active
+      let dadAlertBlink = false;
+      let dadAlertInterval = null;
+
       // DOM Elements
       const fieldsContainer = document.getElementById("fields-container");
       const jsonPreview = document.getElementById("json-preview");
       const statusBox = document.getElementById("status-box");
       const statusText = document.getElementById("status-text");
       const dirtyIndicator = document.getElementById("dirty-indicator");
+      const chkSanitize = document.getElementById("chk-sanitize");
+      
+      // Token Configuration DOM
       const tokenInput = document.getElementById("github-token-input");
       const gistIdInput = document.getElementById("gist-id-input");
       const tokenDetails = document.getElementById("token-details");
       const tokenStateLabel = document.getElementById("token-state-label");
       const btnSaveToken = document.getElementById("btn-save-token");
       const btnClearToken = document.getElementById("btn-clear-token");
+      
+      // Control DOM
       const btnReload = document.getElementById("btn-reload");
       const btnSaveGist = document.getElementById("btn-save-gist");
       const btnCopyJson = document.getElementById("btn-copy-json");
+
+      // Simulator UI DOM
+      const emuDisplay = document.getElementById("ssd1306-display");
+      const emuModeBadge = document.getElementById("screen-mode-badge");
+      const btnEmuPrev = document.getElementById("btn-emu-prev");
+      const btnEmuNext = document.getElementById("btn-emu-next");
+      const btnEmuTouch = document.getElementById("btn-emu-touch");
+      const topTouchAlert = document.getElementById("top-touch-alert");
+      const emuTimeSlider = document.getElementById("emu-time-slider");
+      const emuTimeLabel = document.getElementById("emu-time-label");
+      const emuTempInput = document.getElementById("emu-temp");
+      const dadMessageInput = document.getElementById("dad-message-input");
+      const btnSendDadMsg = document.getElementById("btn-send-dad-msg");
+      const yetiEyeL = document.getElementById("yeti-eye-l");
+      const yetiEyeR = document.getElementById("yeti-eye-r");
+      const yetiHardwareBody = document.getElementById("yeti-hardware-body");
 
       // Safe localStorage helpers
       function getStoredItem(key, fallback) {
@@ -660,7 +1117,7 @@
         try {
           localStorage.setItem(key, val);
         } catch (e) {
-          // Ignore storage error in restricted sandboxes
+          // Ignore
         }
       }
 
@@ -672,7 +1129,7 @@
         }
       }
 
-      // Helper to automatically extract Gist ID if the user pasted a full URL
+      // Automatically extract Gist ID from URL if pasted
       function extractGistId(inputStr) {
         if (!inputStr) return "";
         const str = inputStr.trim();
@@ -683,7 +1140,7 @@
         return str;
       }
 
-      // Token UI state
+      // Token UI state loading
       function refreshTokenUI() {
         const savedToken = getStoredItem(STORAGE_TOKEN_KEY, "");
         const savedGistId = getStoredItem(STORAGE_GIST_KEY, DEFAULT_GIST_ID);
@@ -692,11 +1149,13 @@
         if (savedToken) {
           tokenInput.value = savedToken;
           tokenStateLabel.textContent = "Configurado";
-          tokenDetails.open = false;
+          tokenStateLabel.style.borderColor = "var(--success-border)";
+          tokenStateLabel.style.color = "var(--success-ink)";
         } else {
           tokenInput.value = "";
           tokenStateLabel.textContent = "Sin configurar";
-          tokenDetails.open = true;
+          tokenStateLabel.style.borderColor = "var(--border)";
+          tokenStateLabel.style.color = "var(--muted)";
         }
       }
 
@@ -711,22 +1170,23 @@
         }
         setStoredItem(STORAGE_TOKEN_KEY, token);
         refreshTokenUI();
-        setStatus("Token guardado en este navegador. Ya puedes guardar cambios directamente en GitHub.", "success");
+        setStatus("Token de GitHub guardado en este navegador de forma segura.", "success");
       });
 
       btnClearToken.addEventListener("click", function () {
         removeStoredItem(STORAGE_TOKEN_KEY);
         refreshTokenUI();
-        setStatus("Token eliminado de este navegador.", "info");
+        setStatus("Token eliminado de la memoria de este navegador.", "info");
       });
 
       function setStatus(message, type) {
         if (!message) {
           statusBox.className = "status-box";
-          statusText.innerHTML = "";
+          statusBox.style.display = "none";
           return;
         }
         statusBox.className = "status-box visible " + (type || "info");
+        statusBox.style.display = "flex";
         statusText.innerHTML = message;
       }
 
@@ -739,6 +1199,28 @@
           dirtyIndicator.textContent = "Sin cambios pendientes";
           dirtyIndicator.classList.remove("dirty");
         }
+      }
+
+      // Clean/Sanitize text using the exact same rules as the Arduino C++ firmware
+      function sanitizeFirmwareText(txt) {
+        if (typeof txt !== "string") return txt;
+        let cleaned = txt;
+        cleaned = cleaned.replace(/[áÁ]/g, "a");
+        cleaned = cleaned.replace(/[éÉ]/g, "e");
+        cleaned = cleaned.replace(/[íÍ]/g, "i");
+        cleaned = cleaned.replace(/[óÓ]/g, "o");
+        cleaned = cleaned.replace(/[úÚ]/g, "u");
+        cleaned = cleaned.replace(/[ñÑ]/g, "n");
+        cleaned = cleaned.replace(/[¡¿]/g, "");
+        return cleaned;
+      }
+
+      // Check if text needs sanitization and applies it
+      function checkAndApplySanitization(textVal) {
+        if (chkSanitize.checked) {
+          return sanitizeFirmwareText(textVal);
+        }
+        return textVal;
       }
 
       function recordOriginalTypes(configObj) {
@@ -761,6 +1243,463 @@
         jsonPreview.textContent = JSON.stringify(currentConfig, null, 2);
       }
 
+      // Live SSD1306 OLED screen compiler mimicking the ESP32 code structure
+      function renderSimulatedScreen() {
+        emuDisplay.innerHTML = "";
+        emuDisplay.classList.remove("inverted");
+
+        const hr = Math.floor(simulatedTime / 60);
+        const mn = simulatedTime % 60;
+        const hrStr = String(hr).padStart(2, '0');
+        const mnStr = String(mn).padStart(2, '0');
+
+        // Check Night Mode / Sleep Mode automatically based on hours (exactly as loop in ESP32)
+        const isHoraDormir = (hr >= 22 || (hr == 21 && mn >= 30) || hr < 7);
+
+        // Update physical Yeti eyes animation
+        if (isHoraDormir) {
+          yetiEyeL.className = "yeti-shell-eye sleeping";
+          yetiEyeR.className = "yeti-shell-eye sleeping";
+        } else {
+          yetiEyeL.className = "yeti-shell-eye";
+          yetiEyeR.className = "yeti-shell-eye";
+        }
+
+        // 1. Check Dad alert (Overrides everything, wait confirm)
+        if (activeDadAlert) {
+          emuModeBadge.textContent = "Alerta";
+          if (dadAlertBlink) {
+            emuDisplay.classList.add("inverted");
+          }
+
+          const line0 = document.createElement("div");
+          line0.className = "ssd1306-line";
+          line0.style.background = "#fff";
+          line0.style.color = "#000";
+          line0.style.fontSize = "7px";
+          line0.style.textAlign = "center";
+          line0.textContent = "MENSAJE DE PAPA";
+          emuDisplay.appendChild(line0);
+
+          const spacer = document.createElement("div");
+          spacer.style.height = "6px";
+          emuDisplay.appendChild(spacer);
+
+          const line1 = document.createElement("div");
+          line1.className = "ssd1306-line";
+          line1.style.fontSize = activeDadAlert.length <= 15 ? "12px" : "8px";
+          line1.style.fontWeight = "bold";
+          line1.textContent = checkAndApplySanitization(activeDadAlert);
+          emuDisplay.appendChild(line1);
+
+          const actionLine = document.createElement("div");
+          actionLine.style.position = "absolute";
+          actionLine.style.bottom = "0";
+          actionLine.style.left = "0";
+          actionLine.style.width = "100%";
+          actionLine.style.fontSize = "7px";
+          actionLine.style.borderTop = "1px solid #38bdf8";
+          actionLine.style.textAlign = "center";
+          actionLine.textContent = "[TOCA CABEZA = OK]";
+          emuDisplay.appendChild(actionLine);
+          return;
+        }
+
+        // 2. Sleep mode drawing
+        if (isHoraDormir) {
+          emuModeBadge.textContent = "Noche";
+          
+          const header = document.createElement("div");
+          header.className = "ssd1306-line";
+          header.style.fontSize = "10px";
+          header.style.fontWeight = "bold";
+          header.textContent = `${hrStr}:${mnStr}`;
+          emuDisplay.appendChild(header);
+
+          const divider = document.createElement("div");
+          divider.style.borderBottom = "1px solid #38bdf8";
+          divider.style.margin = "2px 0 6px";
+          emuDisplay.appendChild(divider);
+
+          // Sleep Face representation in text/pixels
+          const face = document.createElement("div");
+          face.style.textAlign = "center";
+          face.style.fontSize = "10px";
+          face.style.marginTop = "4px";
+          face.innerHTML = `__ &nbsp; &nbsp; &nbsp; __<br><span style="font-size: 14px;">︶</span>`;
+          emuDisplay.appendChild(face);
+
+          // Zzz animated floating indicators
+          const zIndicator = document.createElement("div");
+          zIndicator.style.position = "absolute";
+          zIndicator.style.right = "8px";
+          zIndicator.style.top = "18px";
+          zIndicator.style.fontFamily = "var(--mono)";
+          zIndicator.style.fontSize = "12px";
+          zIndicator.style.fontWeight = "bold";
+          const zCycle = Math.floor(Date.now() / 800) % 3;
+          zIndicator.textContent = zCycle === 0 ? "z" : (zCycle === 1 ? "Z" : "Zz");
+          emuDisplay.appendChild(zIndicator);
+          return;
+        }
+
+        // 3. Normal screen modes (0 to 6)
+        emuModeBadge.textContent = "Modo " + currentMode;
+
+        switch (currentMode) {
+          case 0: // Reloj principal
+            const topRow = document.createElement("div");
+            topRow.className = "ssd1306-line";
+            topRow.style.display = "flex";
+            topRow.style.justifyContent = "space-between";
+            topRow.innerHTML = `<span>SANTIAGO, CL</span> <span>${simulatedTemp} C</span>`;
+            emuDisplay.appendChild(topRow);
+
+            const div0 = document.createElement("div");
+            div0.style.borderBottom = "1px solid #38bdf8";
+            div0.style.margin = "1px 0 4px";
+            emuDisplay.appendChild(div0);
+
+            const timeRow = document.createElement("div");
+            timeRow.className = "ssd1306-line";
+            timeRow.style.fontSize = "16px";
+            timeRow.style.fontWeight = "bold";
+            timeRow.style.textAlign = "center";
+            timeRow.style.marginTop = "4px";
+            timeRow.textContent = `${hrStr}:${mnStr}`;
+            emuDisplay.appendChild(timeRow);
+
+            const div0_bot = document.createElement("div");
+            div0_bot.style.borderBottom = "1px solid #38bdf8";
+            div0_bot.style.margin = "4px 0 2px";
+            emuDisplay.appendChild(div0_bot);
+
+            const botRow = document.createElement("div");
+            botRow.className = "ssd1306-line";
+            botRow.style.display = "flex";
+            botRow.style.justifyContent = "space-between";
+            botRow.style.fontSize = "7px";
+            botRow.innerHTML = `<span>AMIGO: ${checkAndApplySanitization(currentConfig.nombre)}</span><span>YETI</span>`;
+            emuDisplay.appendChild(botRow);
+            break;
+
+          case 1: // Mascota Yeti
+            const masHeader = document.createElement("div");
+            masHeader.className = "ssd1306-line";
+            masHeader.style.display = "flex";
+            masHeader.style.justifyContent = "space-between";
+            masHeader.innerHTML = `<span>${hrStr}:${mnStr}</span> <span style="font-size: 7px;">YETI AMIGO</span>`;
+            emuDisplay.appendChild(masHeader);
+
+            const div1 = document.createElement("div");
+            div1.style.borderBottom = "1px solid #38bdf8";
+            div1.style.margin = "1px 0 3px";
+            emuDisplay.appendChild(div1);
+
+            // Mini Face inside screen
+            const miniFace = document.createElement("div");
+            miniFace.style.textAlign = "center";
+            miniFace.style.fontSize = "8px";
+            miniFace.style.margin = "2px 0";
+            const blinkChar = blinkState ? "o  o" : "-  -";
+            miniFace.innerHTML = `^  ^<br>${blinkChar}<br>︶`;
+            emuDisplay.appendChild(miniFace);
+
+            // Dynamic greeting text based on time exactly like in Arduino code
+            let greeting = "COMPANERO YETI";
+            if (hr >= 7 && hr < 12) greeting = "BUENOS DIAS BENJI";
+            else if (hr >= 13 && hr < 15) greeting = "HORA DE ALMUERZO";
+            else if (hr >= 20 && hr < 22) greeting = "PREPARANDO DESCANSO";
+
+            const greetEl = document.createElement("div");
+            greetEl.className = "ssd1306-line";
+            greetEl.style.fontSize = "7px";
+            greetEl.style.textAlign = "center";
+            greetEl.style.marginTop = "3px";
+            greetEl.textContent = checkAndApplySanitization(greeting);
+            emuDisplay.appendChild(greetEl);
+            break;
+
+          case 2: // Devocional
+            const devHeader = document.createElement("div");
+            devHeader.className = "ssd1306-line";
+            devHeader.style.fontSize = "7px";
+            devHeader.style.fontWeight = "bold";
+            devHeader.textContent = "DEVOCIONAL DE BENJI";
+            emuDisplay.appendChild(devHeader);
+
+            const div2 = document.createElement("div");
+            div2.style.borderBottom = "1px solid #38bdf8";
+            div2.style.margin = "1px 0 3px";
+            emuDisplay.appendChild(div2);
+
+            // Fetch simulated verse index based on simulated time/day
+            const arrVerses = Array.isArray(currentConfig.versiculos) ? currentConfig.versiculos : [];
+            let activeVerse = "Tiempo con Dios";
+            if (arrVerses.length > 0) {
+              const idx = (hr + 15) % arrVerses.length;
+              activeVerse = arrVerses[idx] || "Tiempo con Dios";
+            }
+            activeVerse = checkAndApplySanitization(activeVerse);
+
+            const verseText = document.createElement("div");
+            verseText.style.fontSize = "7px";
+            verseText.style.lineHeight = "1.2";
+            verseText.textContent = activeVerse;
+            emuDisplay.appendChild(verseText);
+            break;
+
+          case 3: // Evento Cercano
+            const evHeader = document.createElement("div");
+            evHeader.className = "ssd1306-line";
+            evHeader.style.fontSize = "7px";
+            evHeader.style.fontWeight = "bold";
+            evHeader.textContent = "PROXIMO EVENTO";
+            emuDisplay.appendChild(evHeader);
+
+            const div3 = document.createElement("div");
+            div3.style.borderBottom = "1px solid #38bdf8";
+            div3.style.margin = "1px 0 3px";
+            emuDisplay.appendChild(div3);
+
+            // Simply show event 1
+            const evName = document.createElement("div");
+            evName.className = "ssd1306-line";
+            evName.style.fontSize = "10px";
+            evName.style.fontWeight = "bold";
+            evName.textContent = checkAndApplySanitization(currentConfig.evento1_nombre || "Mi Cumpleanos");
+            emuDisplay.appendChild(evName);
+
+            const div3_mid = document.createElement("div");
+            div3_mid.style.borderBottom = "1px dashed rgba(56,189,248,0.5)";
+            div3_mid.style.margin = "2px 0";
+            emuDisplay.appendChild(div3_mid);
+
+            const evDays = document.createElement("div");
+            evDays.className = "ssd1306-line";
+            evDays.style.fontSize = "8px";
+            evDays.textContent = "QUEDAN: 14 DIAS";
+            emuDisplay.appendChild(evDays);
+
+            const evDate = document.createElement("div");
+            evDate.className = "ssd1306-line";
+            evDate.style.fontSize = "7px";
+            evDate.style.color = "rgba(56, 189, 248, 0.7)";
+            evDate.textContent = "FECHA: " + (currentConfig.evento1_fecha || "14-05-26");
+            emuDisplay.appendChild(evDate);
+            break;
+
+          case 4: // Clima
+            const cliHeader = document.createElement("div");
+            cliHeader.className = "ssd1306-line";
+            cliHeader.style.fontSize = "7px";
+            cliHeader.style.fontWeight = "bold";
+            cliHeader.textContent = "CLIMA EN SANTIAGO";
+            emuDisplay.appendChild(cliHeader);
+
+            const div4 = document.createElement("div");
+            div4.style.borderBottom = "1px solid #38bdf8";
+            div4.style.margin = "1px 0 4px";
+            emuDisplay.appendChild(div4);
+
+            const cliBody = document.createElement("div");
+            cliBody.style.display = "flex";
+            cliBody.style.alignItems = "center";
+            cliBody.style.gap = "8px";
+            cliBody.style.marginTop = "2px";
+
+            // Graphic placeholder sun
+            const sunIcon = document.createElement("div");
+            sunIcon.style.width = "18px";
+            sunIcon.style.height = "18px";
+            sunIcon.style.borderRadius = "50%";
+            sunIcon.style.border = "2px solid #38bdf8";
+            sunIcon.style.boxShadow = "0 0 5px #38bdf8";
+            cliBody.appendChild(sunIcon);
+
+            const cliData = document.createElement("div");
+            cliData.style.display = "flex";
+            cliData.style.flexDirection = "column";
+            cliData.innerHTML = `
+              <span style="font-size: 11px; font-weight: bold;">${simulatedTemp}.0 C</span>
+              <span style="font-size: 7px; opacity: 0.8;">DESPEJADO</span>
+              <span style="font-size: 7px; opacity: 0.8;">Humedad: 45%</span>
+            `;
+            cliBody.appendChild(cliData);
+            emuDisplay.appendChild(cliBody);
+            break;
+
+          case 5: // Mini-Juego Gamer
+            const gameHeader = document.createElement("div");
+            gameHeader.className = "ssd1306-line";
+            gameHeader.style.fontSize = "7px";
+            gameHeader.textContent = "TEST REFLEJOS GAMER";
+            emuDisplay.appendChild(gameHeader);
+
+            const div5 = document.createElement("div");
+            div5.style.borderBottom = "1px solid #38bdf8";
+            div5.style.margin = "1px 0 4px";
+            emuDisplay.appendChild(div5);
+
+            const gameTitle = document.createElement("div");
+            gameTitle.className = "ssd1306-line";
+            gameTitle.style.fontSize = "11px";
+            gameTitle.style.fontWeight = "bold";
+            gameTitle.style.textAlign = "center";
+            gameTitle.textContent = "[ LISTO ]";
+            emuDisplay.appendChild(gameTitle);
+
+            const instr1 = document.createElement("div");
+            instr1.className = "ssd1306-line";
+            instr1.style.fontSize = "7px";
+            instr1.style.textAlign = "center";
+            instr1.textContent = "Manten 1.2s = JUGAR";
+            emuDisplay.appendChild(instr1);
+
+            const instr2 = document.createElement("div");
+            instr2.className = "ssd1306-line";
+            instr2.style.fontSize = "7px";
+            instr2.style.textAlign = "center";
+            instr2.textContent = "Toque corto = SALIR";
+            emuDisplay.appendChild(instr2);
+            break;
+
+          case 6: // Pomodoro
+            const pomHeader = document.createElement("div");
+            pomHeader.className = "ssd1306-line";
+            pomHeader.style.fontSize = "7px";
+            pomHeader.textContent = "MODO CONCENTRACION";
+            emuDisplay.appendChild(pomHeader);
+
+            const div6 = document.createElement("div");
+            div6.style.borderBottom = "1px solid #38bdf8";
+            div6.style.margin = "1px 0 4px";
+            emuDisplay.appendChild(div6);
+
+            const timerText = document.createElement("div");
+            timerText.className = "ssd1306-line";
+            timerText.style.fontSize = "12px";
+            timerText.style.fontWeight = "bold";
+            timerText.style.textAlign = "center";
+            timerText.style.marginTop = "2px";
+            timerText.textContent = `${currentConfig.pomodoro_minutos || 25}:00`;
+            emuDisplay.appendChild(timerText);
+
+            // Sim progress bar
+            const progBar = document.createElement("div");
+            progBar.style.width = "90%";
+            progBar.style.height = "5px";
+            progBar.style.border = "1px solid #38bdf8";
+            progBar.style.margin = "4px auto";
+            progBar.style.borderRadius = "2px";
+            emuDisplay.appendChild(progBar);
+
+            const statusAction = document.createElement("div");
+            statusAction.className = "ssd1306-line";
+            statusAction.style.fontSize = "7px";
+            statusAction.style.textAlign = "center";
+            statusAction.textContent = "[MANTEN = INICIAR]";
+            emuDisplay.appendChild(statusAction);
+            break;
+        }
+      }
+
+      // Simulation clock slider event listener
+      emuTimeSlider.addEventListener("input", function (e) {
+        simulatedTime = parseInt(e.target.value);
+        const hr = Math.floor(simulatedTime / 60);
+        const mn = simulatedTime % 60;
+        emuTimeLabel.textContent = `${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}`;
+        renderSimulatedScreen();
+      });
+
+      // Simulation temperature input
+      emuTempInput.addEventListener("input", function (e) {
+        const val = parseInt(e.target.value);
+        if (!isNaN(val)) {
+          simulatedTemp = val;
+          renderSimulatedScreen();
+        }
+      });
+
+      // Simulation touch animation
+      function triggerHardwareTouchAlert() {
+        topTouchAlert.classList.add("active");
+        setTimeout(() => {
+          topTouchAlert.classList.remove("active");
+        }, 800);
+      }
+
+      btnEmuTouch.addEventListener("click", function () {
+        triggerHardwareTouchAlert();
+        
+        // If Dad alert is active, touch clears it exactly like in esperarsConfirmacionTactil()
+        if (activeDadAlert) {
+          activeDadAlert = null;
+          clearInterval(dadAlertInterval);
+          dadAlertInterval = null;
+          setStatus("Alerta confirmada táctilmente en el simulador.", "success");
+          renderSimulatedScreen();
+          return;
+        }
+
+        // Cycle mode exactly as in touch head loop
+        currentMode = (currentMode + 1) % 7;
+        renderSimulatedScreen();
+      });
+
+      yetiHardwareBody.addEventListener("click", function () {
+        triggerHardwareTouchAlert();
+        if (activeDadAlert) {
+          activeDadAlert = null;
+          clearInterval(dadAlertInterval);
+          dadAlertInterval = null;
+          setStatus("Alerta confirmada táctilmente en el simulador.", "success");
+          renderSimulatedScreen();
+          return;
+        }
+        currentMode = (currentMode + 1) % 7;
+        renderSimulatedScreen();
+      });
+
+      btnEmuPrev.addEventListener("click", function () {
+        currentMode = (currentMode - 1 + 7) % 7;
+        renderSimulatedScreen();
+      });
+
+      btnEmuNext.addEventListener("click", function () {
+        currentMode = (currentMode + 1) % 7;
+        renderSimulatedScreen();
+      });
+
+      // Simulates sending dad's instant message
+      btnSendDadMsg.addEventListener("click", function () {
+        const msg = dadMessageInput.value.trim();
+        if (!msg) return;
+
+        // Apply cleaning if toggle active
+        activeDadAlert = checkAndApplySanitization(msg);
+
+        // Start alert blinking simulation
+        if (dadAlertInterval) clearInterval(dadAlertInterval);
+        dadAlertBlink = false;
+        dadAlertInterval = setInterval(() => {
+          dadAlertBlink = !dadAlertBlink;
+          renderSimulatedScreen();
+        }, 300);
+
+        setStatus("Simulando Alerta de Papá en el Yeti. Toca el cuerpo del Yeti o presiona 'Touch Head' para confirmarlo.", "warn");
+        renderSimulatedScreen();
+      });
+
+      // Blinking mascot animation loop
+      setInterval(() => {
+        blinkState = !blinkState;
+        if (currentMode === 1) {
+          renderSimulatedScreen();
+        }
+      }, 3000);
+
       // Render dynamic form fields preserving exact variable names and types
       function renderForm() {
         fieldsContainer.innerHTML = "";
@@ -778,6 +1717,7 @@
         keys.forEach(function (key) {
           const val = currentConfig[key];
           const type = originalTypes[key] || (Array.isArray(val) ? "array" : typeof val);
+          const limits = FIELD_LIMITS[key] || { max: 30 };
 
           const fieldWrapper = document.createElement("div");
           fieldWrapper.className = "field-item" + (type === "array" ? " field-full" : "");
@@ -815,6 +1755,9 @@
                 listContainer.appendChild(emptyNotice);
               }
 
+              // Enforce C++ buffer firmware limit (maximum 12 bible verses)
+              const maxVerses = 12;
+
               arr.forEach(function (itemValue, idx) {
                 const row = document.createElement("div");
                 row.className = "array-row";
@@ -823,16 +1766,45 @@
                 indexSpan.className = "array-index";
                 indexSpan.textContent = (idx + 1) + ".";
 
+                const itemWrapper = document.createElement("div");
+                itemWrapper.style.display = "flex";
+                itemWrapper.style.flexDirection = "column";
+                itemWrapper.style.flex = "1";
+
                 const itemInput = document.createElement("input");
                 itemInput.type = "text";
                 itemInput.className = "input";
                 itemInput.value = String(itemValue);
                 itemInput.setAttribute("aria-label", key + " item " + (idx + 1));
+                
+                const arrayLimits = FIELD_LIMITS["versiculos"] || { max: 50 };
+                itemInput.maxLength = arrayLimits.max;
+
+                const itemCounter = document.createElement("span");
+                itemCounter.className = "char-counter";
+                itemCounter.textContent = `${itemValue.length}/${arrayLimits.max}`;
+
+                itemWrapper.appendChild(itemInput);
+                itemWrapper.appendChild(itemCounter);
 
                 itemInput.addEventListener("input", function (e) {
-                  currentConfig[key][idx] = e.target.value;
+                  const cleaned = checkAndApplySanitization(e.target.value);
+                  if (cleaned !== e.target.value) {
+                    e.target.value = cleaned;
+                  }
+                  currentConfig[key][idx] = cleaned;
+                  itemCounter.textContent = `${cleaned.length}/${arrayLimits.max}`;
                   markDirty(true);
                   updateJsonPreview();
+                  
+                  // Live OLED sync
+                  currentMode = 2; // Switch to devotional mode
+                  renderSimulatedScreen();
+                });
+
+                itemInput.addEventListener("focus", function (e) {
+                  currentMode = 2; // Switch to devotional mode
+                  renderSimulatedScreen();
                 });
 
                 const removeBtn = document.createElement("button");
@@ -844,17 +1816,30 @@
                   markDirty(true);
                   renderArrayItems();
                   updateJsonPreview();
+                  renderSimulatedScreen();
                 });
 
                 row.appendChild(indexSpan);
-                row.appendChild(itemInput);
+                row.appendChild(itemWrapper);
                 row.appendChild(removeBtn);
                 listContainer.appendChild(row);
               });
-            }
 
-            renderArrayItems();
-            fieldWrapper.appendChild(listContainer);
+              // Check if we reached 12 items (Arduino array capacity limits)
+              const addButton = fieldWrapper.querySelector(".btn-add-item");
+              const addInput = fieldWrapper.querySelector(".input-add-item");
+              if (addButton && addInput) {
+                if (arr.length >= maxVerses) {
+                  addButton.disabled = true;
+                  addInput.disabled = true;
+                  addInput.placeholder = "Límite de la memoria alcanzado (Máx 12)";
+                } else {
+                  addButton.disabled = false;
+                  addInput.disabled = false;
+                  addInput.placeholder = "Nuevo elemento para " + key + "...";
+                }
+              }
+            }
 
             // Add new item row
             const addRow = document.createElement("div");
@@ -863,25 +1848,34 @@
             const newItemInput = document.createElement("input");
             newItemInput.type = "text";
             newItemInput.id = "field-" + key;
-            newItemInput.className = "input";
-            newItemInput.placeholder = "Nuevo elemento para " + key + "...";
+            newItemInput.className = "input input-add-item";
+            const arrayLimits = FIELD_LIMITS["versiculos"] || { max: 50 };
+            newItemInput.maxLength = arrayLimits.max;
 
             const addBtn = document.createElement("button");
             addBtn.type = "button";
-            addBtn.className = "btn btn-secondary btn-sm";
+            addBtn.className = "btn btn-secondary btn-sm btn-add-item";
             addBtn.textContent = "+ Agregar";
 
             function handleAddArrayItem() {
-              const trimmed = newItemInput.value.trim();
+              const trimmed = checkAndApplySanitization(newItemInput.value.trim());
               if (!trimmed) return;
               if (!Array.isArray(currentConfig[key])) {
                 currentConfig[key] = [];
+              }
+              // Strict buffer cap
+              if (currentConfig[key].length >= 12) {
+                setStatus("No puedes tener más de 12 versículos bíblicos debido al límite de memoria del ESP32.", "warn");
+                return;
               }
               currentConfig[key].push(trimmed);
               newItemInput.value = "";
               markDirty(true);
               renderArrayItems();
               updateJsonPreview();
+              
+              currentMode = 2; // Switch to devotional mode
+              renderSimulatedScreen();
             }
 
             addBtn.addEventListener("click", handleAddArrayItem);
@@ -894,7 +1888,10 @@
 
             addRow.appendChild(newItemInput);
             addRow.appendChild(addBtn);
+            fieldWrapper.appendChild(listContainer);
             fieldWrapper.appendChild(addRow);
+
+            renderArrayItems();
 
           } else if (type === "number") {
             const input = document.createElement("input");
@@ -903,6 +1900,9 @@
             input.className = "input";
             input.step = "any";
             input.value = val;
+            if (limits.max) {
+              input.maxLength = limits.max;
+            }
 
             input.addEventListener("input", function (e) {
               const raw = e.target.value;
@@ -912,6 +1912,19 @@
               }
               markDirty(true);
               updateJsonPreview();
+              
+              // Switch appropriate simulator mode
+              if (key === "pomodoro_minutos") {
+                currentMode = 6;
+              }
+              renderSimulatedScreen();
+            });
+
+            input.addEventListener("focus", function (e) {
+              if (key === "pomodoro_minutos") {
+                currentMode = 6;
+              }
+              renderSimulatedScreen();
             });
 
             fieldWrapper.appendChild(input);
@@ -937,6 +1950,7 @@
               currentConfig[key] = e.target.value === "true";
               markDirty(true);
               updateJsonPreview();
+              renderSimulatedScreen();
             });
 
             fieldWrapper.appendChild(select);
@@ -948,15 +1962,49 @@
             input.id = "field-" + key;
             input.className = "input";
             input.value = val !== null && val !== undefined ? String(val) : "";
-            input.placeholder = "Valor para " + key;
+            input.placeholder = limits.placeholder || "Valor para " + key;
+            if (limits.max) {
+              input.maxLength = limits.max;
+            }
+
+            const counter = document.createElement("span");
+            counter.className = "char-counter";
+            counter.textContent = `${input.value.length}/${limits.max || 30}`;
 
             input.addEventListener("input", function (e) {
-              currentConfig[key] = e.target.value;
+              const cleaned = checkAndApplySanitization(e.target.value);
+              if (cleaned !== e.target.value) {
+                e.target.value = cleaned;
+              }
+              currentConfig[key] = cleaned;
+              counter.textContent = `${cleaned.length}/${limits.max || 30}`;
               markDirty(true);
               updateJsonPreview();
+
+              // Automatically switch emulator mode based on edited key
+              if (key.startsWith("evento")) {
+                currentMode = 3;
+              } else if (key === "nombre") {
+                currentMode = 0;
+              } else if (key.startsWith("msg_")) {
+                currentMode = 1;
+              }
+              renderSimulatedScreen();
+            });
+
+            input.addEventListener("focus", function (e) {
+              if (key.startsWith("evento")) {
+                currentMode = 3;
+              } else if (key === "nombre") {
+                currentMode = 0;
+              } else if (key.startsWith("msg_")) {
+                currentMode = 1;
+              }
+              renderSimulatedScreen();
             });
 
             fieldWrapper.appendChild(input);
+            fieldWrapper.appendChild(counter);
           }
 
           fieldsContainer.appendChild(fieldWrapper);
@@ -965,12 +2013,23 @@
         updateJsonPreview();
       }
 
-
+      // Re-sanitize everything if checkbox state changes
+      chkSanitize.addEventListener("change", function () {
+        Object.keys(currentConfig).forEach(key => {
+          if (typeof currentConfig[key] === "string") {
+            currentConfig[key] = checkAndApplySanitization(currentConfig[key]);
+          } else if (Array.isArray(currentConfig[key])) {
+            currentConfig[key] = currentConfig[key].map(item => checkAndApplySanitization(item));
+          }
+        });
+        renderForm();
+        renderSimulatedScreen();
+        setStatus("Codificación del JSON saneada para prevenir fallos en el OLED SSD1306.", "info");
+      });
 
       // Fetch latest config from GitHub Gist API
       async function fetchFromGist() {
-        const rawGistId = gistIdInput.value.trim() || DEFAULT_GIST_ID;
-        const gistId = extractGistId(rawGistId);
+        const gistId = extractGistId(gistIdInput.value.trim() || DEFAULT_GIST_ID);
         const token = tokenInput.value.trim() || getStoredItem(STORAGE_TOKEN_KEY, "");
 
         btnReload.disabled = true;
@@ -1014,15 +2073,16 @@
           currentConfig = parsed;
           recordOriginalTypes(currentConfig);
           renderForm();
+          renderSimulatedScreen();
           markDirty(false);
           setStatus("Datos sincronizados desde GitHub Gist correctamente.", "success");
         } catch (err) {
           let extraMsg = "";
-          if (err.message === "Failed to fetch") {
-            extraMsg = "<br><br><strong>💡 Nota de Seguridad / Sandbox:</strong> El navegador bloquea las conexiones externas a GitHub dentro de la vista previa de este chat. ¡No te preocupes! Al <strong>descargar la aplicación</strong> (con el botón de arriba) y abrirla en tu celular o PC, se conectará a GitHub de forma directa y funcionará perfectamente.";
+          if (err.message.includes("Failed to fetch")) {
+            extraMsg = "<br><br><strong>💡 Nota de Sandbox:</strong> Si estás usando la vista previa del chat, descarga la aplicación usando el botón superior derecho y ábrela en tu celular o PC para poder sincronizar libremente.";
           }
           setStatus(
-            "Se cargaron las variables iniciales de yeti_config.json (no se pudo conectar en vivo con la API de GitHub: " + err.message + extraMsg + ").",
+            "Se cargaron las variables iniciales de yeti_config.json (no se pudo conectar con GitHub en vivo: " + err.message + extraMsg + ").",
             "warn"
           );
         } finally {
@@ -1033,8 +2093,7 @@
 
       // Save updated JSON back to GitHub Gist via PATCH
       async function saveToGist() {
-        const rawGistId = gistIdInput.value.trim() || DEFAULT_GIST_ID;
-        const gistId = extractGistId(rawGistId);
+        const gistId = extractGistId(gistIdInput.value.trim() || DEFAULT_GIST_ID);
         const token = tokenInput.value.trim() || getStoredItem(STORAGE_TOKEN_KEY, "");
 
         if (!token) {
@@ -1094,10 +2153,10 @@
           setStatus("¡yeti_config.json actualizado con éxito en GitHub Gist!", "success");
         } catch (err) {
           let extraMsg = "";
-          if (err.message === "Failed to fetch") {
-            extraMsg = "<br><br><strong>💡 Nota de Seguridad / Sandbox:</strong> El navegador bloquea las peticiones externas a GitHub dentro de la vista previa de este chat. ¡No te preocupes! Al <strong>descargar la aplicación</strong> (con el botón de arriba) y abrirla en tu celular o PC, se conectará a GitHub de forma directa y funcionará perfectamente.";
+          if (err.message.includes("Failed to fetch")) {
+            extraMsg = "<br><br><strong>💡 Nota de Sandbox:</strong> Si estás usando la vista previa del chat, descarga la aplicación usando el botón superior derecho y ábrela en tu celular o PC para poder guardar libremente.";
           }
-          setStatus("Error al guardar en GitHub Gist: " + err.message + ". Verifica que tu Token tenga permisos de Gist (Read & Write)." + extraMsg, "error");
+          setStatus("Error al guardar en GitHub Gist: " + err.message + extraMsg, "error");
         } finally {
           btnSaveGist.disabled = false;
           btnSaveGist.textContent = "Guardar Cambios en GitHub";
@@ -1124,6 +2183,7 @@
       recordOriginalTypes(currentConfig);
       refreshTokenUI();
       renderForm();
+      renderSimulatedScreen();
       fetchFromGist();
     })();
   </script>
