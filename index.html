@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-  <title>Yeti Config — Editor y Simulador del Reloj de Benji</title>
+  <title>Yeti Config — El Editor de Benjita</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -67,7 +67,7 @@
     }
 
     .header-inner {
-      max-width: 900px;
+      max-width: 680px;
       margin: 0 auto;
       padding: var(--space-4);
       display: flex;
@@ -127,31 +127,14 @@
       gap: var(--space-2);
     }
 
-    /* Layout Container */
+    /* Layout Container (Single clean column for mobile & desktop) */
     .container {
-      max-width: 900px;
+      max-width: 680px;
       margin: 0 auto;
       padding: var(--space-4);
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
       gap: var(--space-4);
-    }
-
-    @media (min-width: 850px) {
-      .container {
-        grid-template-columns: 360px 1fr;
-        align-items: start;
-      }
-      .sticky-aside {
-        position: sticky;
-        top: 96px;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
-      }
-      .span-full {
-        grid-column: 1 / -1;
-      }
     }
 
     /* Cards */
@@ -467,7 +450,7 @@
     }
 
     .bottom-bar-inner {
-      max-width: 900px;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -485,237 +468,105 @@
       font-weight: 700;
     }
 
-    /* Physical Yeti Smart Clock Hardware Widget */
-    .yeti-widget-card {
-      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%) !important;
+    /* Beautiful Decorative Yeti Mascot (Non-demo, clean illustration) */
+    .yeti-mascot-card {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
       border: 2px solid var(--border-focus) !important;
-      position: relative;
+      text-align: center;
+      padding: var(--space-6) !important;
     }
 
-    .yeti-hardware-shell {
+    .yeti-mascot-container {
       position: relative;
-      width: 200px;
-      height: 200px;
+      width: 140px;
+      height: 140px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    /* Touched head indicator */
-    .touch-indicator {
+    .yeti-mascot-horn {
       position: absolute;
-      top: -5px;
-      background: var(--warn-border);
-      color: var(--bg);
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 6px;
-      border-radius: 4px;
-      text-transform: uppercase;
-      opacity: 0;
-      transition: opacity 0.15s ease;
-      pointer-events: none;
-    }
-    .touch-indicator.active {
-      opacity: 1;
-    }
-
-    /* 3D Horns */
-    .yeti-shell-horn {
-      position: absolute;
-      top: 12px;
-      width: 28px;
-      height: 44px;
+      top: 8px;
+      width: 22px;
+      height: 35px;
       background: #e2e8f0;
-      border: 4px solid #cbd5e1;
-      box-shadow: inset -5px 0 10px rgba(0,0,0,0.15);
+      border: 3px solid #cbd5e1;
+      box-shadow: inset -3px 0 6px rgba(0,0,0,0.1);
       z-index: 1;
     }
 
-    .yeti-shell-horn.left {
-      left: 30px;
+    .yeti-mascot-horn.left {
+      left: 24px;
       transform: rotate(-22deg);
-      border-radius: 40px 10px 0 40px;
+      border-radius: 30px 10px 0 30px;
     }
 
-    .yeti-shell-horn.right {
-      right: 30px;
+    .yeti-mascot-horn.right {
+      right: 24px;
       transform: rotate(22deg);
-      border-radius: 10px 40px 40px 0;
+      border-radius: 10px 30px 30px 0;
     }
 
-    /* Cute hairy fur crest */
-    .yeti-fur-crest {
+    .yeti-mascot-fur {
       position: absolute;
-      top: 16px;
-      width: 40px;
-      height: 15px;
+      top: 12px;
+      width: 32px;
+      height: 12px;
       background: #ffffff;
-      border-radius: 30px 30px 0 0;
+      border-radius: 20px 20px 0 0;
       z-index: 3;
-      box-shadow: 0 -2px 5px rgba(255,255,255,0.2);
     }
 
-    /* Main Body of physical Yeti container */
-    .yeti-shell-body {
+    .yeti-mascot-body {
       position: absolute;
-      bottom: 12px;
-      width: 154px;
-      height: 154px;
+      bottom: 5px;
+      width: 110px;
+      height: 110px;
       background: #f8fafc;
-      border: 5px solid #cbd5e1;
-      border-radius: 46px 46px 36px 36px;
-      box-shadow: inset 0 -10px 20px rgba(0, 0, 0, 0.1), 0 10px 25px rgba(0, 0, 0, 0.4);
+      border: 4px solid #cbd5e1;
+      border-radius: 35px 35px 28px 28px;
+      box-shadow: inset 0 -6px 12px rgba(0,0,0,0.06), 0 6px 16px rgba(0,0,0,0.25);
       z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding-top: 16px;
-      cursor: pointer;
-      transition: transform 0.1s ease;
+      justify-content: center;
+      padding-top: 10px;
     }
 
-    .yeti-shell-body:active {
-      transform: scale(0.97);
-    }
-
-    /* Eyes */
-    .yeti-shell-eyes {
+    .yeti-mascot-eyes {
       display: flex;
-      gap: 22px;
-      margin-bottom: 14px;
-      height: 16px;
-      align-items: center;
+      gap: 16px;
+      margin-bottom: 8px;
     }
 
-    .yeti-shell-eye {
-      width: 14px;
-      height: 14px;
+    .yeti-mascot-eye {
+      width: 11px;
+      height: 11px;
       background: #0f172a;
       border-radius: 50%;
       position: relative;
-      transition: height 0.1s ease, border-radius 0.1s ease;
     }
 
-    /* Blink & sleeping status */
-    .yeti-shell-eye.sleeping {
+    .yeti-mascot-pupil {
+      width: 3px;
       height: 3px;
-      border-radius: 2px;
-      background: #334155;
-      margin-top: 6px;
-    }
-
-    .yeti-shell-pupil {
-      width: 4px;
-      height: 4px;
       background: #ffffff;
       border-radius: 50%;
       position: absolute;
       top: 2px;
       left: 2px;
-      transition: transform 0.1s ease;
     }
 
-    /* Physical Bezel surrounding SSD1306 128x64 screen */
-    .oled-screen-bezel {
-      width: 126px;
-      height: 72px;
-      background: #18181b;
-      border: 5px solid #334155;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.6), inset 0 2px 4px rgba(0,0,0,0.8);
-      padding: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .yeti-mascot-smile {
+      width: 18px;
+      height: 8px;
+      border: 3px solid #cbd5e1;
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      margin-top: 2px;
     }
 
-    .oled-screen-glass {
-      width: 100%;
-      height: 100%;
-      background: #000000;
-      border-radius: 6px;
-      padding: 4px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    /* SSD1306 pixel emulation */
-    .ssd1306-screen {
-      width: 100%;
-      height: 100%;
-      color: #38bdf8;
-      text-shadow: 0 0 2px rgba(56, 189, 248, 0.9);
-      font-family: var(--mono);
-      font-size: 8px;
-      line-height: 1.15;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      position: relative;
-    }
-
-    .ssd1306-screen.inverted {
-      background: #38bdf8;
-      color: #000000;
-      text-shadow: none;
-    }
-
-    .ssd1306-line {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      width: 100%;
-      min-height: 10px;
-      line-height: 1.2;
-    }
-
-    /* Emulator controls */
-    .emu-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-      margin-top: 12px;
-      gap: 6px;
-    }
-
-    .emu-btn {
-      flex: 1;
-      padding: 6px;
-      font-size: 11px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--ink);
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 700;
-      transition: all 0.15s ease;
-    }
-
-    .emu-btn:hover {
-      background: #475569;
-      border-color: var(--border-focus);
-    }
-
-    .emu-badge {
-      display: inline-block;
-      font-size: 10px;
-      background: #0369a1;
-      color: #e0f2fe;
-      padding: 1px 6px;
-      border-radius: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      border: 1px solid var(--border-focus);
-    }
-
-    /* Char counter alert */
+    /* Char counter styling */
     .char-counter {
       font-family: var(--mono);
       font-size: 11px;
@@ -785,16 +636,6 @@
     input:checked + .slider:before {
       transform: translateX(20px);
     }
-
-    /* Game and testing utilities */
-    .dad-test-box {
-      border-top: 1px dashed var(--border);
-      margin-top: var(--space-3);
-      padding-top: var(--space-3);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
   </style>
 </head>
 <body>
@@ -804,7 +645,7 @@
       <div class="brand-group">
         <div class="brand-icon" aria-hidden="true">YT</div>
         <div>
-          <h1 class="app-title">yeti_config.json</h1>
+          <h1 class="app-title">El Editor de Benjita</h1>
           <p class="app-subtitle">
             Gist: <a href="https://gist.githubusercontent.com/JeanIrarrazabal/270fa9b8799e4b98676a1b37f29e6d66/raw/yeti_config.json" target="_blank" rel="noopener">270fa9b8799e4b98676a1b37f29e6d66</a>
           </p>
@@ -824,112 +665,61 @@
       <span id="status-text"></span>
     </div>
 
-    <!-- LEFT COLUMN: STICKY ASIDE SIMULATOR -->
-    <aside class="sticky-aside">
-      
-      <!-- Interactive Yeti Device Simulator -->
-      <section class="card yeti-widget-card">
-        <div class="card-header" style="margin-bottom: 5px;">
-          <div>
-            <h2 class="card-title" style="font-size: 14px; color: var(--accent);">Simulador SSD1306</h2>
-            <p class="card-desc" style="font-size: 11px;">Mímica exacta del firmware de Benji</p>
+    <!-- Beautiful Decorative Yeti Mascot Card -->
+    <section class="card yeti-mascot-card">
+      <div class="yeti-mascot-container">
+        <div class="yeti-mascot-horn left"></div>
+        <div class="yeti-mascot-horn right"></div>
+        <div class="yeti-mascot-fur"></div>
+        <div class="yeti-mascot-body">
+          <div class="yeti-mascot-eyes">
+            <div class="yeti-mascot-eye"><div class="yeti-mascot-pupil"></div></div>
+            <div class="yeti-mascot-eye"><div class="yeti-mascot-pupil"></div></div>
           </div>
-          <span id="screen-mode-badge" class="emu-badge">Modo 0</span>
+          <div class="yeti-mascot-smile"></div>
         </div>
+      </div>
+      <div style="margin-top: 10px;">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--accent);">¡Hola Benjita!</h2>
+        <p class="help-text" style="font-size: 12px; color: var(--muted);">Este es el panel para configurar las rutinas y mensajes de tu amiguito Yeti.</p>
+      </div>
+    </section>
 
-        <div class="yeti-hardware-shell">
-          <div id="top-touch-alert" class="touch-indicator">¡TOQUE SUPERIOR!</div>
-          <div class="yeti-shell-horn left"></div>
-          <div class="yeti-shell-horn right"></div>
-          <div class="yeti-fur-crest"></div>
-          
-          <!-- Interactive Yeti shell body -->
-          <div class="yeti-shell-body" id="yeti-hardware-body" title="Toca la cabeza del Yeti para cambiar de modo">
-            <div class="yeti-shell-eyes">
-              <div class="yeti-shell-eye" id="yeti-eye-l"><div class="yeti-shell-pupil"></div></div>
-              <div class="yeti-shell-eye" id="yeti-eye-r"><div class="yeti-shell-pupil"></div></div>
-            </div>
-            
-            <!-- SSD1306 128x64 OLED Screen -->
-            <div class="oled-screen-bezel">
-              <div class="oled-screen-glass">
-                <div class="ssd1306-screen" id="ssd1306-display">
-                  <!-- Emulated lines -->
-                </div>
-              </div>
-            </div>
+    <!-- Connection Token Storage -->
+    <section class="card">
+      <details id="token-details" class="config-details">
+        <summary>
+          <span>GitHub Gist Token</span>
+          <span id="token-state-label" class="field-type">Sin configurar</span>
+        </summary>
+        <div class="config-body">
+          <p class="help-text">
+            Ingresa tu <strong>GitHub Token (con permiso Gists)</strong> para subir cambios en vivo directamente desde tu celular.
+          </p>
+          <input
+            type="password"
+            id="github-token-input"
+            class="input input-mono"
+            placeholder="ghp_..."
+            autocomplete="off"
+          >
+          <div style="display: flex; gap: 8px; margin-top: 4px;">
+            <button type="button" id="btn-save-token" class="btn btn-secondary btn-sm" style="flex: 1;">Guardar</button>
+            <button type="button" id="btn-clear-token" class="btn btn-danger-ghost btn-sm">Borrar</button>
           </div>
-        </div>
-
-        <!-- Emulator Control buttons -->
-        <div class="emu-controls">
-          <button type="button" id="btn-emu-prev" class="emu-btn" title="Modo anterior">&larr; Modo</button>
-          <button type="button" id="btn-emu-touch" class="emu-btn" style="background: var(--warn-bg); border-color: var(--warn-border);" title="Simula toque táctil superior (TTP223)">
-            Touch Head 👆
-          </button>
-          <button type="button" id="btn-emu-next" class="emu-btn" title="Siguiente modo">Modo &rarr;</button>
-        </div>
-
-        <!-- Simulator clock time tester -->
-        <div class="dad-test-box">
-          <div style="display: flex; justify-content: space-between; align-items: center;">
-            <label class="help-text" for="emu-time-slider">Simular Hora:</label>
-            <span id="emu-time-label" style="font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent);">14:30</span>
-          </div>
-          <input type="range" id="emu-time-slider" min="0" max="1439" value="870" style="width: 100%; accent-color: var(--accent);">
-          
-          <div class="toggle-container" style="margin-top: 4px;">
-            <span class="help-text">Simular temperatura:</span>
-            <input type="number" id="emu-temp" class="input" style="width: 65px; padding: 3px 6px; font-size: 11px;" value="23" step="1">
-          </div>
-        </div>
-
-        <!-- Dad instant remote message tester -->
-        <div class="dad-test-box">
-          <span class="help-text" style="font-weight: 700; color: var(--accent);">Simular Mensaje Remoto de Papá</span>
-          <div style="display: flex; gap: 6px; margin-top: 4px;">
-            <input type="text" id="dad-message-input" class="input" placeholder="Mensaje instantáneo..." style="font-size: 12px; padding: 6px 10px;" value="¡Hola Benji, te amo!">
-            <button type="button" id="btn-send-dad-msg" class="btn btn-primary btn-sm">Enviar</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Connection Token Storage -->
-      <section class="card">
-        <details id="token-details" class="config-details">
-          <summary>
-            <span>GitHub Gist Token</span>
-            <span id="token-state-label" class="field-type">Sin configurar</span>
-          </summary>
-          <div class="config-body">
-            <p class="help-text">
-              Ingresa tu <strong>GitHub Token (con permiso Gists)</strong> para subir cambios en vivo directamente desde tu celular.
-            </p>
+          <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
+            <label for="gist-id-input" class="help-text">Gist ID:</label>
             <input
-              type="password"
-              id="github-token-input"
+              type="text"
+              id="gist-id-input"
               class="input input-mono"
-              placeholder="ghp_..."
-              autocomplete="off"
+              style="font-size: 11px; padding: 4px 8px;"
+              value="270fa9b8799e4b98676a1b37f29e6d66"
             >
-            <div style="display: flex; gap: 8px; margin-top: 4px;">
-              <button type="button" id="btn-save-token" class="btn btn-secondary btn-sm" style="flex: 1;">Guardar</button>
-              <button type="button" id="btn-clear-token" class="btn btn-danger-ghost btn-sm">Borrar</button>
-            </div>
-            <div style="display: flex; gap: 8px; align-items: center; margin-top: 8px;">
-              <label for="gist-id-input" class="help-text">Gist ID:</label>
-              <input
-                type="text"
-                id="gist-id-input"
-                class="input input-mono"
-                style="font-size: 11px; padding: 4px 8px;"
-                value="270fa9b8799e4b98676a1b37f29e6d66"
-              >
-            </div>
           </div>
-        </details>
-      </section>
-    </aside>
+        </div>
+      </details>
+    </section>
 
     <!-- RIGHT COLUMN: CONFIGURATION VARIABLES -->
     <div style="display: flex; flex-direction: column; gap: var(--space-4);">
@@ -938,7 +728,7 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Configuración del Yeti de Benji</h2>
+            <h2 class="card-title">Configuración del Yeti de Benjita</h2>
             <p class="card-desc">
               Edita los valores cuidando no exceder los límites físicos del hardware SSD1306.
             </p>
@@ -1011,14 +801,14 @@
         "pomodoro_minutos": { max: 3, placeholder: "25" },
         "hora_devocional": { max: 5, placeholder: "20:30" },
         "msg_devocional": { max: 20, placeholder: "Tiempo con Dios" },
-        "versiculos": { max: 87, placeholder: "Ej: Salmo 23:1 El Senor..." },
+        "versiculos": { max: 106, placeholder: "Ej: Salmo 23:1 El Senor..." },
         "hora_dormir": { max: 5, placeholder: "21:30" },
         "msg_dormir": { max: 20, placeholder: "A dormir Benji!" },
-        "evento1_nombre": { max: 10, placeholder: "Mi Cumple" },
+        "evento1_nombre": { max: 10, placeholder: "Mi Cumpleanos" },
         "evento1_fecha": { max: 8, placeholder: "DD-MM-YY" },
-        "evento2_nombre": { max: 10, placeholder: "Vacas" },
+        "evento2_nombre": { max: 10, placeholder: "Vacaciones" },
         "evento2_fecha": { max: 8, placeholder: "01-12-26" },
-        "evento3_nombre": { max: 10, placeholder: "Torneo" },
+        "evento3_nombre": { max: 10, placeholder: "Torneo Gamer" },
         "evento3_fecha": { max: 8, placeholder: "10-08-26" }
       };
 
@@ -1057,16 +847,6 @@
       let originalTypes = {};
       let isDirty = false;
 
-      // Simulated state for the SSD1306 OLED screen
-      let currentMode = 0; // Modes 0 to 6
-      let simulatedTime = 870; // 14:30 in minutes (14 * 60 + 30)
-      let simulatedTemp = 23;
-      let blinkState = true;
-      let blinkTimer = null;
-      let activeDadAlert = null; // Remote father message active
-      let dadAlertBlink = false;
-      let dadAlertInterval = null;
-
       // DOM Elements
       const fieldsContainer = document.getElementById("fields-container");
       const jsonPreview = document.getElementById("json-preview");
@@ -1087,22 +867,6 @@
       const btnReload = document.getElementById("btn-reload");
       const btnSaveGist = document.getElementById("btn-save-gist");
       const btnCopyJson = document.getElementById("btn-copy-json");
-
-      // Simulator UI DOM
-      const emuDisplay = document.getElementById("ssd1306-display");
-      const emuModeBadge = document.getElementById("screen-mode-badge");
-      const btnEmuPrev = document.getElementById("btn-emu-prev");
-      const btnEmuNext = document.getElementById("btn-emu-next");
-      const btnEmuTouch = document.getElementById("btn-emu-touch");
-      const topTouchAlert = document.getElementById("top-touch-alert");
-      const emuTimeSlider = document.getElementById("emu-time-slider");
-      const emuTimeLabel = document.getElementById("emu-time-label");
-      const emuTempInput = document.getElementById("emu-temp");
-      const dadMessageInput = document.getElementById("dad-message-input");
-      const btnSendDadMsg = document.getElementById("btn-send-dad-msg");
-      const yetiEyeL = document.getElementById("yeti-eye-l");
-      const yetiEyeR = document.getElementById("yeti-eye-r");
-      const yetiHardwareBody = document.getElementById("yeti-hardware-body");
 
       // Safe localStorage helpers
       function getStoredItem(key, fallback) {
@@ -1244,463 +1008,6 @@
         jsonPreview.textContent = JSON.stringify(currentConfig, null, 2);
       }
 
-      // Live SSD1306 OLED screen compiler mimicking the ESP32 code structure
-      function renderSimulatedScreen() {
-        emuDisplay.innerHTML = "";
-        emuDisplay.classList.remove("inverted");
-
-        const hr = Math.floor(simulatedTime / 60);
-        const mn = simulatedTime % 60;
-        const hrStr = String(hr).padStart(2, '0');
-        const mnStr = String(mn).padStart(2, '0');
-
-        // Check Night Mode / Sleep Mode automatically based on hours (exactly as loop in ESP32)
-        const isHoraDormir = (hr >= 22 || (hr == 21 && mn >= 30) || hr < 7);
-
-        // Update physical Yeti eyes animation
-        if (isHoraDormir) {
-          yetiEyeL.className = "yeti-shell-eye sleeping";
-          yetiEyeR.className = "yeti-shell-eye sleeping";
-        } else {
-          yetiEyeL.className = "yeti-shell-eye";
-          yetiEyeR.className = "yeti-shell-eye";
-        }
-
-        // 1. Check Dad alert (Overrides everything, wait confirm)
-        if (activeDadAlert) {
-          emuModeBadge.textContent = "Alerta";
-          if (dadAlertBlink) {
-            emuDisplay.classList.add("inverted");
-          }
-
-          const line0 = document.createElement("div");
-          line0.className = "ssd1306-line";
-          line0.style.background = "#fff";
-          line0.style.color = "#000";
-          line0.style.fontSize = "7px";
-          line0.style.textAlign = "center";
-          line0.textContent = "MENSAJE DE PAPA";
-          emuDisplay.appendChild(line0);
-
-          const spacer = document.createElement("div");
-          spacer.style.height = "6px";
-          emuDisplay.appendChild(spacer);
-
-          const line1 = document.createElement("div");
-          line1.className = "ssd1306-line";
-          line1.style.fontSize = activeDadAlert.length <= 15 ? "12px" : "8px";
-          line1.style.fontWeight = "bold";
-          line1.textContent = checkAndApplySanitization(activeDadAlert);
-          emuDisplay.appendChild(line1);
-
-          const actionLine = document.createElement("div");
-          actionLine.style.position = "absolute";
-          actionLine.style.bottom = "0";
-          actionLine.style.left = "0";
-          actionLine.style.width = "100%";
-          actionLine.style.fontSize = "7px";
-          actionLine.style.borderTop = "1px solid #38bdf8";
-          actionLine.style.textAlign = "center";
-          actionLine.textContent = "[TOCA CABEZA = OK]";
-          emuDisplay.appendChild(actionLine);
-          return;
-        }
-
-        // 2. Sleep mode drawing
-        if (isHoraDormir) {
-          emuModeBadge.textContent = "Noche";
-          
-          const header = document.createElement("div");
-          header.className = "ssd1306-line";
-          header.style.fontSize = "10px";
-          header.style.fontWeight = "bold";
-          header.textContent = `${hrStr}:${mnStr}`;
-          emuDisplay.appendChild(header);
-
-          const divider = document.createElement("div");
-          divider.style.borderBottom = "1px solid #38bdf8";
-          divider.style.margin = "2px 0 6px";
-          emuDisplay.appendChild(divider);
-
-          // Sleep Face representation in text/pixels
-          const face = document.createElement("div");
-          face.style.textAlign = "center";
-          face.style.fontSize = "10px";
-          face.style.marginTop = "4px";
-          face.innerHTML = `__ &nbsp; &nbsp; &nbsp; __<br><span style="font-size: 14px;">︶</span>`;
-          emuDisplay.appendChild(face);
-
-          // Zzz animated floating indicators
-          const zIndicator = document.createElement("div");
-          zIndicator.style.position = "absolute";
-          zIndicator.style.right = "8px";
-          zIndicator.style.top = "18px";
-          zIndicator.style.fontFamily = "var(--mono)";
-          zIndicator.style.fontSize = "12px";
-          zIndicator.style.fontWeight = "bold";
-          const zCycle = Math.floor(Date.now() / 800) % 3;
-          zIndicator.textContent = zCycle === 0 ? "z" : (zCycle === 1 ? "Z" : "Zz");
-          emuDisplay.appendChild(zIndicator);
-          return;
-        }
-
-        // 3. Normal screen modes (0 to 6)
-        emuModeBadge.textContent = "Modo " + currentMode;
-
-        switch (currentMode) {
-          case 0: // Reloj principal
-            const topRow = document.createElement("div");
-            topRow.className = "ssd1306-line";
-            topRow.style.display = "flex";
-            topRow.style.justifyContent = "space-between";
-            topRow.innerHTML = `<span>SANTIAGO, CL</span> <span>${simulatedTemp} C</span>`;
-            emuDisplay.appendChild(topRow);
-
-            const div0 = document.createElement("div");
-            div0.style.borderBottom = "1px solid #38bdf8";
-            div0.style.margin = "1px 0 4px";
-            emuDisplay.appendChild(div0);
-
-            const timeRow = document.createElement("div");
-            timeRow.className = "ssd1306-line";
-            timeRow.style.fontSize = "16px";
-            timeRow.style.fontWeight = "bold";
-            timeRow.style.textAlign = "center";
-            timeRow.style.marginTop = "4px";
-            timeRow.textContent = `${hrStr}:${mnStr}`;
-            emuDisplay.appendChild(timeRow);
-
-            const div0_bot = document.createElement("div");
-            div0_bot.style.borderBottom = "1px solid #38bdf8";
-            div0_bot.style.margin = "4px 0 2px";
-            emuDisplay.appendChild(div0_bot);
-
-            const botRow = document.createElement("div");
-            botRow.className = "ssd1306-line";
-            botRow.style.display = "flex";
-            botRow.style.justifyContent = "space-between";
-            botRow.style.fontSize = "7px";
-            botRow.innerHTML = `<span>AMIGO: ${checkAndApplySanitization(currentConfig.nombre)}</span><span>YETI</span>`;
-            emuDisplay.appendChild(botRow);
-            break;
-
-          case 1: // Mascota Yeti
-            const masHeader = document.createElement("div");
-            masHeader.className = "ssd1306-line";
-            masHeader.style.display = "flex";
-            masHeader.style.justifyContent = "space-between";
-            masHeader.innerHTML = `<span>${hrStr}:${mnStr}</span> <span style="font-size: 7px;">YETI AMIGO</span>`;
-            emuDisplay.appendChild(masHeader);
-
-            const div1 = document.createElement("div");
-            div1.style.borderBottom = "1px solid #38bdf8";
-            div1.style.margin = "1px 0 3px";
-            emuDisplay.appendChild(div1);
-
-            // Mini Face inside screen
-            const miniFace = document.createElement("div");
-            miniFace.style.textAlign = "center";
-            miniFace.style.fontSize = "8px";
-            miniFace.style.margin = "2px 0";
-            const blinkChar = blinkState ? "o  o" : "-  -";
-            miniFace.innerHTML = `^  ^<br>${blinkChar}<br>︶`;
-            emuDisplay.appendChild(miniFace);
-
-            // Dynamic greeting text based on time exactly like in Arduino code
-            let greeting = "COMPANERO YETI";
-            if (hr >= 7 && hr < 12) greeting = "BUENOS DIAS BENJI";
-            else if (hr >= 13 && hr < 15) greeting = "HORA DE ALMUERZO";
-            else if (hr >= 20 && hr < 22) greeting = "PREPARANDO DESCANSO";
-
-            const greetEl = document.createElement("div");
-            greetEl.className = "ssd1306-line";
-            greetEl.style.fontSize = "7px";
-            greetEl.style.textAlign = "center";
-            greetEl.style.marginTop = "3px";
-            greetEl.textContent = checkAndApplySanitization(greeting);
-            emuDisplay.appendChild(greetEl);
-            break;
-
-          case 2: // Devocional
-            const devHeader = document.createElement("div");
-            devHeader.className = "ssd1306-line";
-            devHeader.style.fontSize = "7px";
-            devHeader.style.fontWeight = "bold";
-            devHeader.textContent = "DEVOCIONAL DE BENJI";
-            emuDisplay.appendChild(devHeader);
-
-            const div2 = document.createElement("div");
-            div2.style.borderBottom = "1px solid #38bdf8";
-            div2.style.margin = "1px 0 3px";
-            emuDisplay.appendChild(div2);
-
-            // Fetch simulated verse index based on simulated time/day
-            const arrVerses = Array.isArray(currentConfig.versiculos) ? currentConfig.versiculos : [];
-            let activeVerse = "Tiempo con Dios";
-            if (arrVerses.length > 0) {
-              const idx = (hr + 15) % arrVerses.length;
-              activeVerse = arrVerses[idx] || "Tiempo con Dios";
-            }
-            activeVerse = checkAndApplySanitization(activeVerse);
-
-            const verseText = document.createElement("div");
-            verseText.style.fontSize = "7px";
-            verseText.style.lineHeight = "1.2";
-            verseText.textContent = activeVerse;
-            emuDisplay.appendChild(verseText);
-            break;
-
-          case 3: // Evento Cercano
-            const evHeader = document.createElement("div");
-            evHeader.className = "ssd1306-line";
-            evHeader.style.fontSize = "7px";
-            evHeader.style.fontWeight = "bold";
-            evHeader.textContent = "PROXIMO EVENTO";
-            emuDisplay.appendChild(evHeader);
-
-            const div3 = document.createElement("div");
-            div3.style.borderBottom = "1px solid #38bdf8";
-            div3.style.margin = "1px 0 3px";
-            emuDisplay.appendChild(div3);
-
-            // Simply show event 1
-            const evName = document.createElement("div");
-            evName.className = "ssd1306-line";
-            evName.style.fontSize = "10px";
-            evName.style.fontWeight = "bold";
-            evName.textContent = checkAndApplySanitization(currentConfig.evento1_nombre || "Mi Cumpleanos");
-            emuDisplay.appendChild(evName);
-
-            const div3_mid = document.createElement("div");
-            div3_mid.style.borderBottom = "1px dashed rgba(56,189,248,0.5)";
-            div3_mid.style.margin = "2px 0";
-            emuDisplay.appendChild(div3_mid);
-
-            const evDays = document.createElement("div");
-            evDays.className = "ssd1306-line";
-            evDays.style.fontSize = "8px";
-            evDays.textContent = "QUEDAN: 14 DIAS";
-            emuDisplay.appendChild(evDays);
-
-            const evDate = document.createElement("div");
-            evDate.className = "ssd1306-line";
-            evDate.style.fontSize = "7px";
-            evDate.style.color = "rgba(56, 189, 248, 0.7)";
-            evDate.textContent = "FECHA: " + (currentConfig.evento1_fecha || "14-05-26");
-            emuDisplay.appendChild(evDate);
-            break;
-
-          case 4: // Clima
-            const cliHeader = document.createElement("div");
-            cliHeader.className = "ssd1306-line";
-            cliHeader.style.fontSize = "7px";
-            cliHeader.style.fontWeight = "bold";
-            cliHeader.textContent = "CLIMA EN SANTIAGO";
-            emuDisplay.appendChild(cliHeader);
-
-            const div4 = document.createElement("div");
-            div4.style.borderBottom = "1px solid #38bdf8";
-            div4.style.margin = "1px 0 4px";
-            emuDisplay.appendChild(div4);
-
-            const cliBody = document.createElement("div");
-            cliBody.style.display = "flex";
-            cliBody.style.alignItems = "center";
-            cliBody.style.gap = "8px";
-            cliBody.style.marginTop = "2px";
-
-            // Graphic placeholder sun
-            const sunIcon = document.createElement("div");
-            sunIcon.style.width = "18px";
-            sunIcon.style.height = "18px";
-            sunIcon.style.borderRadius = "50%";
-            sunIcon.style.border = "2px solid #38bdf8";
-            sunIcon.style.boxShadow = "0 0 5px #38bdf8";
-            cliBody.appendChild(sunIcon);
-
-            const cliData = document.createElement("div");
-            cliData.style.display = "flex";
-            cliData.style.flexDirection = "column";
-            cliData.innerHTML = `
-              <span style="font-size: 11px; font-weight: bold;">${simulatedTemp}.0 C</span>
-              <span style="font-size: 7px; opacity: 0.8;">DESPEJADO</span>
-              <span style="font-size: 7px; opacity: 0.8;">Humedad: 45%</span>
-            `;
-            cliBody.appendChild(cliData);
-            emuDisplay.appendChild(cliBody);
-            break;
-
-          case 5: // Mini-Juego Gamer
-            const gameHeader = document.createElement("div");
-            gameHeader.className = "ssd1306-line";
-            gameHeader.style.fontSize = "7px";
-            gameHeader.textContent = "TEST REFLEJOS GAMER";
-            emuDisplay.appendChild(gameHeader);
-
-            const div5 = document.createElement("div");
-            div5.style.borderBottom = "1px solid #38bdf8";
-            div5.style.margin = "1px 0 4px";
-            emuDisplay.appendChild(div5);
-
-            const gameTitle = document.createElement("div");
-            gameTitle.className = "ssd1306-line";
-            gameTitle.style.fontSize = "11px";
-            gameTitle.style.fontWeight = "bold";
-            gameTitle.style.textAlign = "center";
-            gameTitle.textContent = "[ LISTO ]";
-            emuDisplay.appendChild(gameTitle);
-
-            const instr1 = document.createElement("div");
-            instr1.className = "ssd1306-line";
-            instr1.style.fontSize = "7px";
-            instr1.style.textAlign = "center";
-            instr1.textContent = "Manten 1.2s = JUGAR";
-            emuDisplay.appendChild(instr1);
-
-            const instr2 = document.createElement("div");
-            instr2.className = "ssd1306-line";
-            instr2.style.fontSize = "7px";
-            instr2.style.textAlign = "center";
-            instr2.textContent = "Toque corto = SALIR";
-            emuDisplay.appendChild(instr2);
-            break;
-
-          case 6: // Pomodoro
-            const pomHeader = document.createElement("div");
-            pomHeader.className = "ssd1306-line";
-            pomHeader.style.fontSize = "7px";
-            pomHeader.textContent = "MODO CONCENTRACION";
-            emuDisplay.appendChild(pomHeader);
-
-            const div6 = document.createElement("div");
-            div6.style.borderBottom = "1px solid #38bdf8";
-            div6.style.margin = "1px 0 4px";
-            emuDisplay.appendChild(div6);
-
-            const timerText = document.createElement("div");
-            timerText.className = "ssd1306-line";
-            timerText.style.fontSize = "12px";
-            timerText.style.fontWeight = "bold";
-            timerText.style.textAlign = "center";
-            timerText.style.marginTop = "2px";
-            timerText.textContent = `${currentConfig.pomodoro_minutos || 25}:00`;
-            emuDisplay.appendChild(timerText);
-
-            // Sim progress bar
-            const progBar = document.createElement("div");
-            progBar.style.width = "90%";
-            progBar.style.height = "5px";
-            progBar.style.border = "1px solid #38bdf8";
-            progBar.style.margin = "4px auto";
-            progBar.style.borderRadius = "2px";
-            emuDisplay.appendChild(progBar);
-
-            const statusAction = document.createElement("div");
-            statusAction.className = "ssd1306-line";
-            statusAction.style.fontSize = "7px";
-            statusAction.style.textAlign = "center";
-            statusAction.textContent = "[MANTEN = INICIAR]";
-            emuDisplay.appendChild(statusAction);
-            break;
-        }
-      }
-
-      // Simulation clock slider event listener
-      emuTimeSlider.addEventListener("input", function (e) {
-        simulatedTime = parseInt(e.target.value);
-        const hr = Math.floor(simulatedTime / 60);
-        const mn = simulatedTime % 60;
-        emuTimeLabel.textContent = `${String(hr).padStart(2, '0')}:${String(mn).padStart(2, '0')}`;
-        renderSimulatedScreen();
-      });
-
-      // Simulation temperature input
-      emuTempInput.addEventListener("input", function (e) {
-        const val = parseInt(e.target.value);
-        if (!isNaN(val)) {
-          simulatedTemp = val;
-          renderSimulatedScreen();
-        }
-      });
-
-      // Simulation touch animation
-      function triggerHardwareTouchAlert() {
-        topTouchAlert.classList.add("active");
-        setTimeout(() => {
-          topTouchAlert.classList.remove("active");
-        }, 800);
-      }
-
-      btnEmuTouch.addEventListener("click", function () {
-        triggerHardwareTouchAlert();
-        
-        // If Dad alert is active, touch clears it exactly like in esperarsConfirmacionTactil()
-        if (activeDadAlert) {
-          activeDadAlert = null;
-          clearInterval(dadAlertInterval);
-          dadAlertInterval = null;
-          setStatus("Alerta confirmada táctilmente en el simulador.", "success");
-          renderSimulatedScreen();
-          return;
-        }
-
-        // Cycle mode exactly as in touch head loop
-        currentMode = (currentMode + 1) % 7;
-        renderSimulatedScreen();
-      });
-
-      yetiHardwareBody.addEventListener("click", function () {
-        triggerHardwareTouchAlert();
-        if (activeDadAlert) {
-          activeDadAlert = null;
-          clearInterval(dadAlertInterval);
-          dadAlertInterval = null;
-          setStatus("Alerta confirmada táctilmente en el simulador.", "success");
-          renderSimulatedScreen();
-          return;
-        }
-        currentMode = (currentMode + 1) % 7;
-        renderSimulatedScreen();
-      });
-
-      btnEmuPrev.addEventListener("click", function () {
-        currentMode = (currentMode - 1 + 7) % 7;
-        renderSimulatedScreen();
-      });
-
-      btnEmuNext.addEventListener("click", function () {
-        currentMode = (currentMode + 1) % 7;
-        renderSimulatedScreen();
-      });
-
-      // Simulates sending dad's instant message
-      btnSendDadMsg.addEventListener("click", function () {
-        const msg = dadMessageInput.value.trim();
-        if (!msg) return;
-
-        // Apply cleaning if toggle active
-        activeDadAlert = checkAndApplySanitization(msg);
-
-        // Start alert blinking simulation
-        if (dadAlertInterval) clearInterval(dadAlertInterval);
-        dadAlertBlink = false;
-        dadAlertInterval = setInterval(() => {
-          dadAlertBlink = !dadAlertBlink;
-          renderSimulatedScreen();
-        }, 300);
-
-        setStatus("Simulando Alerta de Papá en el Yeti. Toca el cuerpo del Yeti o presiona 'Touch Head' para confirmarlo.", "warn");
-        renderSimulatedScreen();
-      });
-
-      // Blinking mascot animation loop
-      setInterval(() => {
-        blinkState = !blinkState;
-        if (currentMode === 1) {
-          renderSimulatedScreen();
-        }
-      }, 3000);
-
       // Render dynamic form fields preserving exact variable names and types
       function renderForm() {
         fieldsContainer.innerHTML = "";
@@ -1778,7 +1085,7 @@
                 itemInput.value = String(itemValue);
                 itemInput.setAttribute("aria-label", key + " item " + (idx + 1));
                 
-                const arrayLimits = FIELD_LIMITS["versiculos"] || { max: 50 };
+                const arrayLimits = FIELD_LIMITS["versiculos"] || { max: 106 };
                 itemInput.maxLength = arrayLimits.max;
 
                 const itemCounter = document.createElement("span");
@@ -1797,15 +1104,6 @@
                   itemCounter.textContent = `${cleaned.length}/${arrayLimits.max}`;
                   markDirty(true);
                   updateJsonPreview();
-                  
-                  // Live OLED sync
-                  currentMode = 2; // Switch to devotional mode
-                  renderSimulatedScreen();
-                });
-
-                itemInput.addEventListener("focus", function (e) {
-                  currentMode = 2; // Switch to devotional mode
-                  renderSimulatedScreen();
                 });
 
                 const removeBtn = document.createElement("button");
@@ -1817,7 +1115,6 @@
                   markDirty(true);
                   renderArrayItems();
                   updateJsonPreview();
-                  renderSimulatedScreen();
                 });
 
                 row.appendChild(indexSpan);
@@ -1850,7 +1147,7 @@
             newItemInput.type = "text";
             newItemInput.id = "field-" + key;
             newItemInput.className = "input input-add-item";
-            const arrayLimits = FIELD_LIMITS["versiculos"] || { max: 50 };
+            const arrayLimits = FIELD_LIMITS["versiculos"] || { max: 106 };
             newItemInput.maxLength = arrayLimits.max;
 
             const addBtn = document.createElement("button");
@@ -1874,9 +1171,6 @@
               markDirty(true);
               renderArrayItems();
               updateJsonPreview();
-              
-              currentMode = 2; // Switch to devotional mode
-              renderSimulatedScreen();
             }
 
             addBtn.addEventListener("click", handleAddArrayItem);
@@ -1913,19 +1207,6 @@
               }
               markDirty(true);
               updateJsonPreview();
-              
-              // Switch appropriate simulator mode
-              if (key === "pomodoro_minutos") {
-                currentMode = 6;
-              }
-              renderSimulatedScreen();
-            });
-
-            input.addEventListener("focus", function (e) {
-              if (key === "pomodoro_minutos") {
-                currentMode = 6;
-              }
-              renderSimulatedScreen();
             });
 
             fieldWrapper.appendChild(input);
@@ -1951,7 +1232,6 @@
               currentConfig[key] = e.target.value === "true";
               markDirty(true);
               updateJsonPreview();
-              renderSimulatedScreen();
             });
 
             fieldWrapper.appendChild(select);
@@ -1981,27 +1261,6 @@
               counter.textContent = `${cleaned.length}/${limits.max || 30}`;
               markDirty(true);
               updateJsonPreview();
-
-              // Automatically switch emulator mode based on edited key
-              if (key.startsWith("evento")) {
-                currentMode = 3;
-              } else if (key === "nombre") {
-                currentMode = 0;
-              } else if (key.startsWith("msg_")) {
-                currentMode = 1;
-              }
-              renderSimulatedScreen();
-            });
-
-            input.addEventListener("focus", function (e) {
-              if (key.startsWith("evento")) {
-                currentMode = 3;
-              } else if (key === "nombre") {
-                currentMode = 0;
-              } else if (key.startsWith("msg_")) {
-                currentMode = 1;
-              }
-              renderSimulatedScreen();
             });
 
             fieldWrapper.appendChild(input);
@@ -2024,7 +1283,6 @@
           }
         });
         renderForm();
-        renderSimulatedScreen();
         setStatus("Codificación del JSON saneada para prevenir fallos en el OLED SSD1306.", "info");
       });
 
@@ -2074,7 +1332,6 @@
           currentConfig = parsed;
           recordOriginalTypes(currentConfig);
           renderForm();
-          renderSimulatedScreen();
           markDirty(false);
           setStatus("Datos sincronizados desde GitHub Gist correctamente.", "success");
         } catch (err) {
@@ -2184,7 +1441,6 @@
       recordOriginalTypes(currentConfig);
       refreshTokenUI();
       renderForm();
-      renderSimulatedScreen();
       fetchFromGist();
     })();
   </script>
