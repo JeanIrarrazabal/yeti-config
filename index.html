@@ -6,29 +6,29 @@
   <title>Yeti Config — El Editor de Benjita</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-subtle: #334155;
-      --border: #475569;
-      --border-focus: #38bdf8;
-      --ink: #f8fafc;
-      --ink-secondary: #cbd5e1;
-      --muted: #94a3b8;
-      --brand: #0284c7;
-      --brand-hover: #38bdf8;
-      --brand-active: #0284c7;
+      --bg: #f3f0ff;
+      --surface: #ffffff;
+      --surface-subtle: #f5f3ff;
+      --border: #ded8f2;
+      --border-focus: #7662f6;
+      --ink: #211b3c;
+      --ink-secondary: #50486b;
+      --muted: #77718d;
+      --brand: #6b55ed;
+      --brand-hover: #5842d6;
+      --brand-active: #5842d6;
       --brand-ink: #ffffff;
-      --brand-soft: #0c4a6e;
-      --accent: #38bdf8;
-      --success-bg: #064e3b;
-      --success-border: #059669;
-      --success-ink: #34d399;
-      --error-bg: #7f1d1d;
-      --error-border: #f87171;
-      --error-ink: #fca5a5;
-      --warn-bg: #78350f;
-      --warn-border: #d97706;
-      --warn-ink: #fbbf24;
+      --brand-soft: #eeeaff;
+      --accent: #694fe8;
+      --success-bg: #e8f8ef;
+      --success-border: #48b77b;
+      --success-ink: #187347;
+      --error-bg: #fff0ef;
+      --error-border: #ed827b;
+      --error-ink: #a43131;
+      --warn-bg: #fff7df;
+      --warn-border: #edbb43;
+      --warn-ink: #79550a;
       --radius: 16px;
       --radius-sm: 10px;
       --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
@@ -822,12 +822,48 @@
       transform: translateX(20px);
     }
 
-    /* --- Yeti Jump Game Card --- */
+    /* --- Polar arcade --- */
     .game-card {
       background: #1e293b;
       border: 2px solid var(--border-focus);
       text-align: center;
       padding: var(--space-4);
+    }
+
+    .game-picker,
+    .character-picker {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .game-picker .btn,
+    .character-picker .btn {
+      flex: 1 1 135px;
+    }
+
+    .game-picker .btn[aria-pressed="true"],
+    .character-picker .btn[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.2);
+    }
+
+    .arcade-label {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .game-controls-hint {
+      min-height: 20px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
     }
 
     .game-container {
@@ -885,8 +921,10 @@
 
     .game-stats {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 6px 12px;
       padding: 6px 12px;
       background: #020617;
       font-family: var(--mono);
@@ -953,6 +991,339 @@
       gap: var(--space-1);
       text-align: center;
     }
+
+    /* Benji's snow-cave arcade */
+    body {
+      background:
+        radial-gradient(ellipse at 86% 0%, rgba(196, 184, 255, .45), transparent 34rem),
+        var(--bg);
+      color: var(--ink);
+      padding-bottom: 24px;
+    }
+
+    .app-header {
+      position: sticky;
+      background: rgba(255, 255, 255, .9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      min-height: 78px;
+      padding: 12px 24px;
+    }
+
+    .brand-icon {
+      background: #211b3c;
+      border: 0;
+      border-radius: 15px;
+      color: #c6f36b;
+      box-shadow: 0 6px 16px rgba(48, 34, 111, .18);
+    }
+
+    .app-title { font-size: 17px; color: var(--ink); }
+    .app-subtitle { font-family: var(--font); font-size: 11px; }
+    .app-subtitle a { color: var(--accent); }
+
+    .header-actions {
+      margin-left: auto;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px;
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: #f5f3fc;
+    }
+
+    .primary-nav .btn {
+      border: 0;
+      border-radius: 11px;
+      color: var(--muted);
+      background: transparent;
+      padding: 9px 14px;
+    }
+
+    .primary-nav .btn[aria-current="page"] {
+      color: white;
+      background: #241d42;
+      box-shadow: 0 3px 8px rgba(39, 29, 73, .18);
+    }
+
+    .container {
+      max-width: 1120px;
+      padding: 26px 24px 40px;
+      gap: 20px;
+    }
+
+    [hidden] { display: none !important; }
+    .view-screen { display: flex; flex-direction: column; gap: 20px; }
+
+    .card {
+      background: rgba(255,255,255,.92);
+      border: 1px solid #e4dff2;
+      border-radius: 24px;
+      box-shadow: 0 12px 32px rgba(58, 45, 105, .07);
+      padding: 24px;
+    }
+
+    .card-title { color: var(--ink); font-size: 19px; }
+    .card-desc { color: var(--muted); line-height: 1.6; }
+
+    .btn { border-radius: 12px; transition: .18s ease; }
+    .btn-primary { background: #6b55ed; color: white; }
+    .btn-primary:hover:not(:disabled) {
+      background: #5944d6;
+      box-shadow: 0 7px 18px rgba(90, 68, 214, .24);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      color: #423b5d;
+      background: white;
+      border-color: #ded8f2;
+    }
+    .btn-secondary:hover:not(:disabled) {
+      color: var(--ink);
+      background: #f5f2ff;
+      border-color: #a99cf4;
+    }
+
+    .yeti-mascot-card {
+      min-height: 208px;
+      flex-direction: row;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+      text-align: left;
+      color: white;
+      background:
+        radial-gradient(circle at 86% 26%, rgba(198, 243, 107, .22), transparent 110px),
+        linear-gradient(115deg, #251d48 0%, #382a72 58%, #5140a0 100%) !important;
+      border: 0 !important;
+      padding: 28px 34px !important;
+    }
+
+    .yeti-mascot-card > div:last-child { max-width: 520px; }
+    .yeti-mascot-card h2 { color: #d3f780 !important; font-size: 29px !important; }
+    .yeti-mascot-card .help-text { color: #e5e0ff !important; font-size: 14px !important; }
+    .mascot-scene { flex: 0 0 210px; height: 145px; margin: 0; order: 2; }
+
+    .game-card {
+      padding: clamp(18px, 3vw, 32px);
+      color: #f9f7ff;
+      text-align: left;
+      background:
+        radial-gradient(circle at 95% 0%, rgba(118, 98, 246, .23), transparent 280px),
+        #211b3c;
+      border: 1px solid #413567;
+      box-shadow: 0 18px 44px rgba(36, 27, 73, .18);
+    }
+
+    .game-card .card-title { color: white !important; font-size: 23px; }
+    .game-card .card-desc { color: #bcb5d6; font-size: 14px; }
+    .game-card .arcade-label { color: #c9c2de; text-align: left; }
+
+    .game-picker,
+    .character-picker { justify-content: flex-start; }
+
+    .game-picker .btn,
+    .character-picker .btn {
+      flex: 0 1 auto;
+      min-height: 42px;
+      color: #e5e0f6;
+      background: #30294c;
+      border: 1px solid #4b426a;
+    }
+
+    .game-picker .btn[aria-pressed="true"],
+    .character-picker .btn[aria-pressed="true"] {
+      color: #261e43;
+      background: #cef477;
+      border-color: #cef477;
+      box-shadow: 0 0 0 3px rgba(206, 244, 119, .16);
+    }
+
+    .game-container {
+      max-width: none;
+      margin-top: 20px;
+      border-radius: 18px;
+      border: 1px solid #554b76;
+      box-shadow: inset 0 0 35px rgba(137, 116, 255, .08);
+    }
+
+    #game-canvas { height: auto; aspect-ratio: 16 / 5; min-height: 150px; }
+    .game-stats { padding: 11px 16px; color: #d4f487; background: #18142e; }
+    .game-stats { gap: 8px; font-size: 11px; }
+    .game-overlay {
+      top: 40px;
+      height: calc(100% - 40px);
+      background: rgba(24, 20, 46, .83);
+    }
+    .game-title-text { color: #d4f487; }
+    .game-sub-text { color: #d0cbe1; font-size: 13px; }
+    .game-controls-hint { color: #c9c2de; }
+    .level-summary {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      width: min(94%, 420px);
+      margin: 4px auto 0;
+      padding: 10px 14px;
+      border: 1px solid rgba(212, 244, 135, .32);
+      border-radius: 12px;
+      background: rgba(31, 26, 56, .96);
+      color: #f8f6ff;
+      font-size: 12px;
+      text-align: center;
+    }
+    .level-summary p { margin: 0; }
+    #level-result { color: #d4f487; font-weight: 750; }
+    #level-continue-hint { color: #d0cbe1; }
+
+    .game-level-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid #494064;
+      border-radius: 15px;
+      background: rgba(19, 16, 37, .75);
+    }
+
+    .game-level-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 750;
+      color: #f8f6ff;
+    }
+
+    .game-level-heading span:last-child { color: #d4f487; }
+    .level-track { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+    .level-step {
+      height: 7px;
+      border-radius: 9px;
+      background: #443d5b;
+      transition: background .2s ease;
+    }
+    .level-step.active { background: #d0f477; box-shadow: 0 0 12px rgba(208, 244, 119, .3); }
+    .level-description { margin: 9px 0 0; min-height: 20px; font-size: 12px; color: #bcb5d6; }
+
+    .arcade-extras {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .arcade-note {
+      padding: 14px 16px;
+      border: 1px solid #494064;
+      border-radius: 15px;
+      background: #30294c;
+      color: #e3def3;
+      font-size: 13px;
+    }
+    .arcade-note strong { display: block; margin-bottom: 4px; color: #d4f487; }
+    .daily-progress {
+      height: 7px;
+      margin-top: 10px;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #443d5b;
+    }
+    .daily-progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: #d0f477;
+      transition: width .25s ease;
+    }
+
+    .config-heading {
+      padding: 4px 4px 0;
+    }
+    .config-heading h2 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 34px);
+      letter-spacing: -.04em;
+    }
+    .config-heading p { max-width: 620px; color: var(--muted); }
+
+    .field-item {
+      background: #faf9ff;
+      border-color: #e8e4f2;
+      border-radius: 14px;
+    }
+    .field-item:focus-within { background: white; border-color: var(--brand); }
+    .field-key { color: var(--accent); }
+    .input, .textarea {
+      background: white;
+      color: var(--ink);
+      border-color: #dcd7ea;
+      border-radius: 9px;
+    }
+    .input:focus, .textarea:focus { box-shadow: 0 0 0 3px rgba(107, 85, 237, .14); }
+    .bottom-bar {
+      position: static;
+      width: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .bottom-bar-inner {
+      max-width: none;
+      flex-direction: row;
+      justify-content: flex-end;
+      padding: 14px 18px;
+      border: 1px solid #e4dff2;
+      border-radius: 16px;
+      background: white;
+      text-align: left;
+    }
+    .unsaved-indicator { color: var(--muted); }
+    .unsaved-indicator.dirty { color: #aa6400; }
+    .modal-card { border: 1px solid #d6cff4; }
+
+    @media (max-width: 760px) {
+      .header-inner { padding: 12px 16px; }
+      .container { padding: 18px 14px 30px; }
+      .header-inner { gap: 10px; }
+      .header-actions { width: 100%; justify-content: space-between; }
+      .primary-nav { flex: 1; }
+      .primary-nav .btn { flex: 1; padding-inline: 8px; }
+      .yeti-mascot-card { min-height: 180px; padding: 22px !important; }
+      .mascot-scene { flex-basis: 135px; transform: scale(.8); transform-origin: center right; }
+      .yeti-mascot-card h2 { font-size: 23px !important; }
+      .arcade-extras { grid-template-columns: 1fr; }
+      .game-picker .btn, .character-picker .btn { flex: 1 1 42%; }
+    }
+
+    @media (max-width: 480px) {
+      .header-inner { align-items: flex-start; }
+      .brand-icon { width: 38px; height: 38px; }
+      .app-title { font-size: 15px; }
+      .header-actions { align-items: stretch; }
+      .header-actions > .btn { padding-inline: 9px; }
+      .yeti-mascot-card { padding: 20px 17px !important; }
+      .yeti-mascot-card > div:last-child { position: relative; z-index: 1; }
+      .mascot-scene { flex-basis: 92px; gap: 12px; transform: scale(.66); }
+      .yeti-mascot-card h2 { font-size: 20px !important; }
+      .card { padding: 18px; border-radius: 19px; }
+      .game-card { padding: 17px; }
+      .game-stats { padding: 9px 7px; gap: 3px; font-size: 9px; }
+      .bottom-bar-inner { align-items: stretch; flex-direction: column; }
+    }
   </style>
 <style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
@@ -962,13 +1333,17 @@
       <div class="brand-group">
         <div class="brand-icon" aria-hidden="true">YT</div>
         <div>
-          <h1 class="app-title">El Editor de Benjita</h1>
+          <h1 class="app-title">La Cueva de Benji</h1>
           <p class="app-subtitle">
             Gist: <a rel="noopener" data-link-removed aria-disabled="true" role="link" title="Link removed: its address didn't come from this conversation.">270fa9b8799e4b98676a1b37f29e6d66</a>
           </p>
         </div>
       </div>
-      <div class="header-actions">
+      <nav class="primary-nav" aria-label="Secciones principales">
+        <button type="button" class="btn" id="nav-games" aria-current="page">🎮 Arcade</button>
+        <button type="button" class="btn" id="nav-config">⚙️ Mi Yeti</button>
+      </nav>
+      <div class="header-actions" id="config-actions" hidden>
         <button type="button" id="btn-config-github" class="btn btn-secondary btn-sm" title="Configurar GitHub Token">
           ⚙️ GitHub Token
         </button>
@@ -981,11 +1356,8 @@
 
   <main class="container">
     <!-- Inline Feedback Box -->
-    <div id="status-box" class="status-box" role="status" aria-live="polite">
-      <span id="status-text"></span>
-    </div>
-
-    <!-- Beautiful Decorative Benjita & Yeti Mascot Welcome Card (Moved to the very top!) -->
+    <section class="view-screen" id="screen-games">
+    <!-- Welcome to the snow-cave arcade -->
     <section class="card yeti-mascot-card">
       <div class="mascot-scene">
         
@@ -1025,21 +1397,42 @@
 
       </div>
       <div style="margin-top: 15px;">
-        <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--accent);">¡Bienvenido, Benjita! ❄️</h2>
-        <p class="help-text" style="font-size: 12px; color: var(--muted);">Este es tu espacio para jugar y configurar las rutinas de tu amiguito Yeti.</p>
+        <h2 style="margin: 0; font-size: 16px; font-weight: 700; color: var(--accent);">¡Qué onda, Benji! ❄️</h2>
+        <p class="help-text" style="font-size: 12px; color: var(--muted);">Tu cueva, tus reglas. Elige un juego, suma puntos y desbloquea nuevos retos junto al Yeti.</p>
       </div>
     </section>
 
-    <!-- Arcade style Mini-Game Section -->
+    <!-- Arcade with shared character selection -->
     <section class="card game-card">
-      <h2 class="card-title" style="justify-content: center; color: var(--accent);">🕹️ Mini-Juego: Yeti Jump</h2>
-      <p class="card-desc" style="margin-bottom: 8px;">¡Esquiva los pinos de nieve! Selecciona tu personaje preferido abajo.</p>
+      <h2 class="card-title">🕹️ La Cueva Arcade</h2>
+      <p class="card-desc" style="margin-bottom: 8px;">Elige un juego y juega con tu personaje favorito. ¡La selección sirve para todos!</p>
+
+      <p class="arcade-label">Elige tu juego</p>
+      <div class="game-picker" role="group" aria-label="Elegir juego">
+        <button type="button" class="btn btn-primary btn-sm" data-game="jump" aria-pressed="true">🏃 Yeti Jump</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-game="catch" aria-pressed="false">❄️ Atrapa Copos</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-game="dodge" aria-pressed="false">☄️ Lluvia de Hielo</button>
+      </div>
+      <div class="game-level-panel" aria-live="polite">
+        <div class="game-level-heading">
+          <span id="level-stage-name">Nivel 1 · Calentamiento</span>
+          <span id="level-stage-counter">1 / 5</span>
+        </div>
+        <div class="level-track" id="level-track" aria-hidden="true">
+          <span class="level-step active"></span><span class="level-step"></span>
+          <span class="level-step"></span><span class="level-step"></span><span class="level-step"></span>
+        </div>
+        <p class="level-description" id="level-description">Un paseo tranquilo para entrar en calor.</p>
+      </div>
       
       <div class="game-container">
         <div class="game-stats">
-          <span>Score: <span id="game-score">0</span></span>
-          <span>Level: <span id="game-level">1</span></span>
-          <span>Record: <span id="game-highscore">0</span></span>
+          <span>Puntos: <span id="game-score">0</span></span>
+          <span>Nivel: <span id="game-level">1</span></span>
+          <span>Puntos del nivel: <span id="game-level-progress">0</span></span>
+          <span>Tiempo: <span id="game-level-time">03:00</span></span>
+          <span>Vida: <span id="game-lives">1</span></span>
+          <span>Récord: <span id="game-highscore">0</span></span>
         </div>
         <canvas id="game-canvas" width="480" height="150"></canvas>
         
@@ -1047,6 +1440,12 @@
         <div class="game-overlay" id="game-overlay">
           <span class="game-title-text" id="game-overlay-title">Yeti Jump</span>
           <span class="game-sub-text" id="game-overlay-sub">Presiona JUGAR o toca la pantalla para saltar</span>
+
+          <div class="level-summary" id="level-summary" hidden>
+            <p id="level-result"></p>
+            <p id="level-continue-hint">Tómate un respiro. Continúa cuando estés listo.</p>
+            <button type="button" id="btn-continue-level" class="btn btn-primary btn-sm">Seguir al siguiente nivel</button>
+          </div>
           
           <!-- Record Name Input (hidden by default) -->
           <div id="record-input-container" style="display: none; flex-direction: column; gap: 8px; margin-bottom: 12px; width: 100%; max-width: 220px;">
@@ -1059,28 +1458,37 @@
         </div>
       </div>
 
-      <!-- Character Selector buttons -->
-      <div style="display: flex; gap: 8px; justify-content: center; margin-top: 10px; flex-wrap: wrap;">
-        <button type="button" id="btn-char-yeti" class="btn btn-primary btn-sm" style="flex: 1; min-width: 110px;">Yeti ❄️</button>
-        <button type="button" id="btn-char-benji" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 110px;">Benjita 👦</button>
-        <button type="button" id="btn-char-vale" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 110px;">Vale 👧</button>
-        <button type="button" id="btn-char-timy" class="btn btn-secondary btn-sm" style="flex: 1; min-width: 110px;">Timy 👶</button>
+      <p class="arcade-label">Tu personaje para todos los juegos</p>
+      <div class="character-picker" role="group" aria-label="Elegir personaje">
+        <button type="button" id="btn-char-yeti" class="btn btn-primary btn-sm" aria-pressed="true">Yeti ❄️</button>
+        <button type="button" id="btn-char-benji" class="btn btn-secondary btn-sm" aria-pressed="false">Benji 👦</button>
+        <button type="button" id="btn-char-vale" class="btn btn-secondary btn-sm" aria-pressed="false">Vale 👧</button>
+        <button type="button" id="btn-char-timy" class="btn btn-secondary btn-sm" aria-pressed="false">Timy 👶</button>
       </div>
+      <p class="game-controls-hint" id="game-controls-hint">Salta con espacio, flecha arriba o tocando el juego.</p>
 
-      <!-- Tablet/Mobile utility buttons -->
-      <div style="margin-top: 10px; display: flex; justify-content: center;">
-        <button type="button" id="btn-fullscreen-game" class="btn btn-secondary btn-sm" style="width: 100%; max-width: 240px;">📱 Jugar en Pantalla Completa</button>
+      <div class="arcade-extras">
+        <div class="arcade-note"><strong>✨ Siguiente misión</strong><span id="mission-tip">Supera obstáculos para activar el siguiente nivel.</span></div>
+        <div class="arcade-note"><strong>🎯 Misión diaria</strong><span id="daily-challenge-text">Cargando misión...</span><div class="daily-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de la misión"><span id="daily-challenge-progress"></span></div></div>
+        <div class="arcade-note"><strong>📱 ¿Pantalla grande?</strong><button type="button" id="btn-fullscreen-game" class="btn btn-secondary btn-sm" style="margin-top: 7px;">Jugar a pantalla completa</button></div>
       </div>
     </section>
+    </section>
 
-    <!-- CONFIGURATION VARIABLES -->
-    <div style="display: flex; flex-direction: column; gap: var(--space-4);">
+    <section class="view-screen" id="screen-config" hidden>
+      <div class="config-heading">
+        <h2>El taller del Yeti 🛠️</h2>
+        <p>Ajusta las alarmas, eventos y versículos de tu compañero. Tus cambios quedan listos para sincronizar.</p>
+      </div>
+      <div id="status-box" class="status-box" role="status" aria-live="polite">
+        <span id="status-text"></span>
+      </div>
       
       <!-- Safe OLED character configuration panel -->
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Configuración del Yeti de Benjita</h2>
+            <h2 class="card-title">Rutinas y mensajes</h2>
             <p class="card-desc">
               Edita los valores de tu Yeti. Los campos de texto largo son expandibles para que veas todo.
             </p>
@@ -1105,7 +1513,7 @@
           <div id="fields-container" class="field-grid"></div>
         </form>
       </section>
-    </div>
+    </section>
   </main>
 
   <!-- GitHub Gist Token Popover Modal (Hidden by default) -->
@@ -1148,7 +1556,7 @@
   </div>
 
   <!-- Sticky Save Footer -->
-  <div class="bottom-bar">
+  <div class="bottom-bar" id="config-save-bar" hidden>
     <div class="bottom-bar-inner">
       <span id="dirty-indicator" class="unsaved-indicator">Sin cambios pendientes</span>
       <button type="button" id="btn-save-gist" class="btn btn-primary">
@@ -1165,6 +1573,63 @@
       const STORAGE_GIST_KEY = "yeti_gh_gist_id";
       const GAME_HIGHSCORE_KEY = "yeti_jump_highscore";
       const GAME_HIGH_NAME_KEY = "yeti_jump_high_name";
+      const CHARACTER_KEY = "yeti_arcade_character";
+      const DAILY_DATE_KEY = "yeti_daily_challenge_date";
+      const DAILY_PROGRESS_KEY = "yeti_daily_challenge_progress";
+      const DAILY_DONE_KEY = "yeti_daily_challenge_done";
+      const DAILY_CHALLENGES = [
+        { game: "jump", target: 3, task: "Salta 3 pinos en Yeti Jump." },
+        { game: "catch", target: 8, task: "Atrapa 8 copos en Atrapa Copos." },
+        { game: "dodge", target: 20, task: "Sobrevive hasta 20 puntos en Lluvia de Hielo." }
+      ];
+      const GAME_STAGES = {
+        jump: [
+          { name: "Calentamiento", feature: "Pocos pinos y ritmo tranquilo." },
+          { name: "Bosque doble", feature: "Los pinos aparecen en pareja." },
+          { name: "Bolas rodantes", feature: "¡Ahora también ruedan bolas de nieve!" },
+          { name: "Rocas de hielo", feature: "Se suman rocas bajas y saltos más seguidos." },
+          { name: "Gran ventisca", feature: "Etapa infinita: resiste todo lo que puedas." }
+        ],
+        catch: [
+          { name: "Copo a copo", feature: "Atrapa copos y cristales; perder copos no te quita vidas." },
+          { name: "Nevada ligera", feature: "Caen más copos y más rápido." },
+          { name: "Hielo sorpresa", feature: "¡Cuidado! Aparecen carámbanos entre los copos." },
+          { name: "Copos dorados", feature: "Los copos brillantes valen puntos extra." },
+          { name: "Tormenta polar", feature: "Etapa infinita: suma puntos y esquiva carámbanos." }
+        ],
+        dodge: [
+          { name: "Paseo polar", feature: "Esquiva unos pocos carámbanos." },
+          { name: "Viento suave", feature: "Los carámbanos caen más deprisa." },
+          { name: "Estrellas fugaces", feature: "Recoge cristales y estrellas para sumar puntos extra." },
+          { name: "Lluvia doble", feature: "¡Oleadas de hielo por partida doble!" },
+          { name: "Caos glaciar", feature: "Etapa infinita: esquiva el hielo y busca cristales." }
+        ]
+      };
+      const LEVEL_DURATIONS_SECONDS = [180, 240, 300, 360];
+      const BONUS_SPAWN_INTERVAL_FRAMES = 60 * 20;
+      const GAME_INFO = {
+        jump: {
+          title: "Yeti Jump",
+          instructions: "Salta con espacio, flecha arriba o tocando. Recoge cristales para +10 puntos.",
+          prompt: "Presiona JUGAR o toca la pantalla para saltar",
+          highScoreKey: GAME_HIGHSCORE_KEY,
+          highNameKey: GAME_HIGH_NAME_KEY
+        },
+        catch: {
+          title: "Atrapa Copos",
+          instructions: "Muévete con ← → o desliza para atrapar copos y cristales (+10).",
+          prompt: "Atrapa copos y cristales; cuidado con los carámbanos.",
+          highScoreKey: "yeti_catch_highscore",
+          highNameKey: "yeti_catch_high_name"
+        },
+        dodge: {
+          title: "Lluvia de Hielo",
+          instructions: "Esquiva con ← → o desliza; recoge cristales para +10 puntos.",
+          prompt: "Esquiva el hielo y recoge cristales para sumar puntos.",
+          highScoreKey: "yeti_dodge_highscore",
+          highNameKey: "yeti_dodge_high_name"
+        }
+      };
 
       // Enforced character limits - messages and versiculos are now UNLIMITED!
       const FIELD_LIMITS = {
@@ -1251,16 +1716,38 @@
       const ctx = gameCanvas.getContext("2d");
       const gameScoreText = document.getElementById("game-score");
       const gameLevelText = document.getElementById("game-level");
+      const gameLevelProgressText = document.getElementById("game-level-progress");
+      const gameLevelTimeText = document.getElementById("game-level-time");
+      const gameLivesText = document.getElementById("game-lives");
       const gameHighScoreText = document.getElementById("game-highscore");
       const gameOverlay = document.getElementById("game-overlay");
       const gameOverlayTitle = document.getElementById("game-overlay-title");
       const gameOverlaySub = document.getElementById("game-overlay-sub");
       const btnStartGame = document.getElementById("btn-start-game");
+      const levelSummary = document.getElementById("level-summary");
+      const levelResult = document.getElementById("level-result");
+      const levelContinueHint = document.getElementById("level-continue-hint");
+      const btnContinueLevel = document.getElementById("btn-continue-level");
       const recordInputContainer = document.getElementById("record-input-container");
       const recordNameInput = document.getElementById("record-name-input");
       const btnSaveRecord = document.getElementById("btn-save-record");
       const btnFullscreen = document.getElementById("btn-fullscreen-game");
       const gameContainer = document.querySelector(".game-container");
+      const gamePicker = document.querySelector(".game-picker");
+      const gameControlsHint = document.getElementById("game-controls-hint");
+      const navGames = document.getElementById("nav-games");
+      const navConfig = document.getElementById("nav-config");
+      const screenGames = document.getElementById("screen-games");
+      const screenConfig = document.getElementById("screen-config");
+      const configActions = document.getElementById("config-actions");
+      const configSaveBar = document.getElementById("config-save-bar");
+      const levelStageName = document.getElementById("level-stage-name");
+      const levelStageCounter = document.getElementById("level-stage-counter");
+      const levelDescription = document.getElementById("level-description");
+      const levelSteps = Array.from(document.querySelectorAll(".level-step"));
+      const missionTip = document.getElementById("mission-tip");
+      const dailyChallengeText = document.getElementById("daily-challenge-text");
+      const dailyChallengeProgress = document.getElementById("daily-challenge-progress");
 
       // Safe localStorage helpers
       function getStoredItem(key, fallback) {
@@ -1874,11 +2361,59 @@
       // --- Yeti Jump Mini-Game Logic (HTML5 Retro Arcade) ---
       let gamePlaying = false;
       let score = 0;
+      let levelScore = 0;
       let level = 1;
-      let highscore = parseInt(getStoredItem(GAME_HIGHSCORE_KEY, "0"));
-      let highscoreName = getStoredItem(GAME_HIGH_NAME_KEY, "Benji");
+      let lives = 1;
+      let activeGame = "jump";
+      let highscore = 0;
+      let highscoreName = "Benji";
       let animationFrameId;
-      let activeCharacter = "yeti"; // "yeti", "benji", "vale", or "timy"
+      let levelTransitionActive = false;
+      let invulnerabilityFrames = 0;
+      let levelStartedAt = 0;
+      let completedLevelTimeMs = 0;
+      let lastDisplayedTime = -1;
+      let bonusFrameCounter = 0;
+      let jumpBonus = null;
+      const characters = ["yeti", "benji", "vale", "timy"];
+      const storedCharacter = getStoredItem(CHARACTER_KEY, "yeti");
+      let activeCharacter = characters.includes(storedCharacter) ? storedCharacter : "yeti";
+
+      function setActiveScreen(screen, updateHash) {
+        const showConfig = screen === "config";
+        screenGames.hidden = showConfig;
+        screenConfig.hidden = !showConfig;
+        configActions.hidden = !showConfig;
+        configSaveBar.hidden = !showConfig;
+        if (showConfig) {
+          navGames.removeAttribute("aria-current");
+          navConfig.setAttribute("aria-current", "page");
+        } else {
+          navConfig.removeAttribute("aria-current");
+          navGames.setAttribute("aria-current", "page");
+        }
+        if (updateHash && location.hash !== (showConfig ? "#mi-yeti" : "#arcade")) {
+          location.hash = showConfig ? "#mi-yeti" : "#arcade";
+        }
+        if (gamePlaying) {
+          gamePlaying = false;
+          cancelAnimationFrame(animationFrameId);
+          pressedKeys.clear();
+          levelSummary.hidden = true;
+          gameOverlayTitle.textContent = "Partida en pausa";
+          gameOverlaySub.textContent = "Al volver a jugar, empieza una nueva misión.";
+          recordInputContainer.style.display = "none";
+          btnStartGame.style.display = "inline-flex";
+          btnStartGame.textContent = "EMPEZAR DE NUEVO";
+          gameOverlay.classList.remove("hidden");
+        }
+      }
+
+      navGames.addEventListener("click", function () { setActiveScreen("games", true); });
+      navConfig.addEventListener("click", function () { setActiveScreen("config", true); });
+      window.addEventListener("hashchange", function () {
+        setActiveScreen(location.hash === "#mi-yeti" ? "config" : "games", false);
+      });
 
       // Physics variables
       const gravity = 0.5;
@@ -1896,65 +2431,230 @@
       let obstacleTimer = 0;
       let gameSpeed = 3;
 
-      gameHighScoreText.textContent = `${highscore} (${highscoreName})`;
-
       // Character selection elements
       const btnCharYeti = document.getElementById("btn-char-yeti");
       const btnCharBenji = document.getElementById("btn-char-benji");
       const btnCharVale = document.getElementById("btn-char-vale");
       const btnCharTimy = document.getElementById("btn-char-timy");
+      const characterButtons = {
+        yeti: btnCharYeti,
+        benji: btnCharBenji,
+        vale: btnCharVale,
+        timy: btnCharTimy
+      };
+
+      function refreshHighScore() {
+        const gameInfo = GAME_INFO[activeGame];
+        highscore = Number.parseInt(getStoredItem(gameInfo.highScoreKey, "0"), 10) || 0;
+        highscoreName = getStoredItem(gameInfo.highNameKey, "Benji");
+        gameHighScoreText.textContent = `${highscore} (${highscoreName})`;
+      }
+
+      const currentDate = new Date();
+      const todayKey = [
+        currentDate.getFullYear(),
+        String(currentDate.getMonth() + 1).padStart(2, "0"),
+        String(currentDate.getDate()).padStart(2, "0")
+      ].join("-");
+      const dayNumber = Math.floor(new Date(
+        currentDate.getFullYear(),
+        currentDate.getMonth(),
+        currentDate.getDate()
+      ).getTime() / 86400000);
+      const dailyChallenge = DAILY_CHALLENGES[dayNumber % DAILY_CHALLENGES.length];
+      let dailyProgress = 0;
+      let dailyCompleted = false;
+
+      function renderDailyChallenge() {
+        const progressPercent = Math.round(dailyProgress / dailyChallenge.target * 100);
+        dailyChallengeProgress.style.width = `${progressPercent}%`;
+        dailyChallengeProgress.parentElement.setAttribute("aria-valuenow", String(progressPercent));
+        dailyChallengeProgress.parentElement.setAttribute(
+          "aria-label",
+          `Progreso de la misión: ${dailyProgress} de ${dailyChallenge.target}`
+        );
+        dailyChallengeText.textContent = dailyCompleted
+          ? "¡Reto superado! Mañana habrá una nueva misión."
+          : `${dailyChallenge.task} ${dailyProgress}/${dailyChallenge.target}`;
+      }
+
+      function updateDailyChallengeProgress() {
+        if (activeGame !== dailyChallenge.game || dailyCompleted) return;
+        const nextProgress = Math.max(dailyProgress, Math.min(score, dailyChallenge.target));
+        if (nextProgress === dailyProgress) return;
+        dailyProgress = nextProgress;
+        setStoredItem(DAILY_PROGRESS_KEY, String(dailyProgress));
+        if (dailyProgress >= dailyChallenge.target) {
+          dailyCompleted = true;
+          setStoredItem(DAILY_DONE_KEY, "true");
+        }
+        renderDailyChallenge();
+      }
+
+      if (getStoredItem(DAILY_DATE_KEY, "") !== todayKey) {
+        setStoredItem(DAILY_DATE_KEY, todayKey);
+        setStoredItem(DAILY_PROGRESS_KEY, "0");
+        setStoredItem(DAILY_DONE_KEY, "false");
+      }
+      dailyProgress = Number.parseInt(getStoredItem(DAILY_PROGRESS_KEY, "0"), 10) || 0;
+      dailyCompleted = getStoredItem(DAILY_DONE_KEY, "false") === "true";
+      renderDailyChallenge();
+
+      function updateDifficultyStage() {
+        const stages = GAME_STAGES[activeGame];
+        const stageIndex = Math.min(level - 1, stages.length - 1);
+        const stageNumber = stageIndex + 1;
+        const duration = getLevelDurationSeconds();
+        gameLevelText.textContent = String(level);
+        levelStageName.textContent = `Nivel ${level} · ${stages[stageIndex].name}`;
+        levelStageCounter.textContent = `Etapa ${stageNumber} / ${stages.length}`;
+        levelDescription.textContent = stages[stageIndex].feature;
+        gameLevelTimeText.textContent = duration === null ? "∞" : formatClock(duration);
+        levelSteps.forEach(function (step, index) {
+          step.classList.toggle("active", index <= stageIndex);
+        });
+        const upcomingFeature = stages[stageIndex + 1]
+          ? `Después: ${stages[stageIndex + 1].feature}`
+          : "El nivel 5 no tiene límite: busca tu mejor marca.";
+        const durationText = duration === null ? "sin límite de tiempo" : formatSeconds(duration);
+        missionTip.textContent =
+          `Sobrevive ${durationText}, suma puntos y recoge cristales de cueva (+10). ${upcomingFeature}`;
+      }
+
+      function getDifficultyTier() {
+        return Math.min(level, GAME_STAGES[activeGame].length);
+      }
+
+      function getLevelDurationSeconds() {
+        return level >= 5 ? null : LEVEL_DURATIONS_SECONDS[level - 1];
+      }
+
+      function updateLevelProgress() {
+        gameLevelProgressText.textContent = String(levelScore);
+      }
+
+      function formatClock(totalSeconds) {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      }
+
+      function updateLevelClock() {
+        const duration = getLevelDurationSeconds();
+        if (duration === null) {
+          gameLevelTimeText.textContent = "∞";
+          return false;
+        }
+
+        const elapsed = Math.floor((performance.now() - levelStartedAt) / 1000);
+        const remaining = Math.max(0, duration - elapsed);
+        if (remaining !== lastDisplayedTime) {
+          gameLevelTimeText.textContent = formatClock(remaining);
+          lastDisplayedTime = remaining;
+        }
+        if (remaining === 0) {
+          completeCurrentLevel();
+          return true;
+        }
+        return false;
+      }
+
+      function getLevelBestTimeKey(game, levelNumber) {
+        return `yeti_${game}_timed_level_${levelNumber}_best_seconds`;
+      }
+
+      function formatSeconds(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        return minutes ? `${minutes}m ${remainingSeconds}s` : `${remainingSeconds}s`;
+      }
+
+      function addPoints(points) {
+        score += points;
+        levelScore += points;
+        gameScoreText.textContent = String(score);
+        updateDailyChallengeProgress();
+        updateLevelProgress();
+      }
+
+      function loseLife(protectFromNextHit) {
+        lives = Math.max(0, lives - 1);
+        gameLivesText.textContent = String(lives);
+        if (lives === 0) {
+          endGame();
+          return true;
+        }
+        if (protectFromNextHit) invulnerabilityFrames = 90;
+        return false;
+      }
 
       function updateCharSelectorUI() {
-        // Reset classes
-        btnCharYeti.className = "btn btn-secondary btn-sm";
-        btnCharBenji.className = "btn btn-secondary btn-sm";
-        btnCharVale.className = "btn btn-secondary btn-sm";
-        btnCharTimy.className = "btn btn-secondary btn-sm";
+        Object.keys(characterButtons).forEach(function (character) {
+          const button = characterButtons[character];
+          const selected = character === activeCharacter;
+          button.className = "btn " + (selected ? "btn-primary" : "btn-secondary") + " btn-sm";
+          button.setAttribute("aria-pressed", String(selected));
+        });
+      }
 
-        if (activeCharacter === "yeti") btnCharYeti.className = "btn btn-primary btn-sm";
-        else if (activeCharacter === "benji") btnCharBenji.className = "btn btn-primary btn-sm";
-        else if (activeCharacter === "vale") btnCharVale.className = "btn btn-primary btn-sm";
-        else if (activeCharacter === "timy") btnCharTimy.className = "btn btn-primary btn-sm";
+      function selectCharacter(character) {
+        if (!characters.includes(character)) return;
+        activeCharacter = character;
+        setStoredItem(CHARACTER_KEY, character);
+        updateCharSelectorUI();
+        redrawStartScreen();
       }
 
       function redrawStartScreen() {
         if (gamePlaying) return;
-        ctx.fillStyle = "#090d16";
-        ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
-        ctx.strokeStyle = "#1e293b";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(0, 134);
-        ctx.lineTo(gameCanvas.width, 134);
-        ctx.stroke();
-
-        if (activeCharacter === "yeti") drawYeti(yeti.x, yeti.y);
-        else if (activeCharacter === "benji") drawBenji(yeti.x, yeti.y);
-        else if (activeCharacter === "vale") drawVale(yeti.x, yeti.y);
-        else if (activeCharacter === "timy") drawTimy(yeti.x, yeti.y);
+        drawArcadeBackground();
+        if (activeGame === "jump") {
+          drawSelectedCharacter(yeti.x, yeti.y);
+        } else {
+          drawSelectedCharacter(220, 110);
+          ctx.fillStyle = "#bae6fd";
+          ctx.font = "bold 12px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(activeGame === "catch" ? "❄ ATRAPA COPOS ❄" : "ESQUIVA EL HIELO", 240, 32);
+        }
       }
 
-      btnCharYeti.addEventListener("click", function() {
-        activeCharacter = "yeti";
-        updateCharSelectorUI();
-        redrawStartScreen();
+      Object.keys(characterButtons).forEach(function (character) {
+        characterButtons[character].addEventListener("click", function () {
+          selectCharacter(character);
+        });
       });
 
-      btnCharBenji.addEventListener("click", function() {
-        activeCharacter = "benji";
-        updateCharSelectorUI();
-        redrawStartScreen();
-      });
+      gamePicker.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-game]");
+        if (!button || !GAME_INFO[button.dataset.game]) return;
 
-      btnCharVale.addEventListener("click", function() {
-        activeCharacter = "vale";
-        updateCharSelectorUI();
-        redrawStartScreen();
-      });
-
-      btnCharTimy.addEventListener("click", function() {
-        activeCharacter = "timy";
-        updateCharSelectorUI();
+        gamePlaying = false;
+        levelTransitionActive = false;
+        cancelAnimationFrame(animationFrameId);
+        activeGame = button.dataset.game;
+        score = 0;
+        levelScore = 0;
+        level = 1;
+        lives = 1;
+        gameScoreText.textContent = "0";
+        gameLivesText.textContent = "1";
+        updateDifficultyStage();
+        updateLevelProgress();
+        levelSummary.hidden = true;
+        recordInputContainer.style.display = "none";
+        btnStartGame.style.display = "inline-flex";
+        btnStartGame.textContent = "JUGAR";
+        gameOverlayTitle.textContent = GAME_INFO[activeGame].title;
+        gameOverlaySub.textContent = GAME_INFO[activeGame].prompt;
+        gameOverlay.classList.remove("hidden");
+        gamePicker.querySelectorAll("[data-game]").forEach(function (gameButton) {
+          const selected = gameButton === button;
+          gameButton.className = "btn " + (selected ? "btn-primary" : "btn-secondary") + " btn-sm";
+          gameButton.setAttribute("aria-pressed", String(selected));
+        });
+        gameControlsHint.textContent = GAME_INFO[activeGame].instructions;
+        refreshHighScore();
         redrawStartScreen();
       });
 
@@ -2181,25 +2881,234 @@
       }
 
       function drawObstacle(x, y, type) {
-        // Pine trees or snowy rocks
+        if (type === "snowball") {
+          ctx.fillStyle = "#bfdbfe";
+          ctx.beginPath();
+          ctx.arc(x + 10, y + 10, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#eff6ff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x + 10, y + 10, 5, -.8, 1.8);
+          ctx.stroke();
+          return;
+        }
+        if (type === "rock") {
+          ctx.fillStyle = "#94a3b8";
+          ctx.beginPath();
+          ctx.moveTo(x, y + 16);
+          ctx.lineTo(x + 5, y + 5);
+          ctx.lineTo(x + 13, y);
+          ctx.lineTo(x + 23, y + 4);
+          ctx.lineTo(x + 28, y + 16);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#e0f2fe";
+          ctx.fillRect(x + 9, y + 4, 8, 3);
+          return;
+        }
+        const treeWidth = type === "pair" ? 18 : 20;
+        const trees = type === "pair" ? [0, 20] : [0];
+        trees.forEach(function (offset) {
         ctx.fillStyle = "#10b981";
         ctx.beginPath();
-        ctx.moveTo(x, y + 24);
-        ctx.lineTo(x + 10, y - 2);
-        ctx.lineTo(x + 20, y + 24);
+        ctx.moveTo(x + offset, y + 24);
+        ctx.lineTo(x + offset + treeWidth / 2, y - 2);
+        ctx.lineTo(x + offset + treeWidth, y + 24);
         ctx.fill();
         
-        // Snow crest
         ctx.fillStyle = "#ffffff";
         ctx.beginPath();
-        ctx.moveTo(x + 7, y + 4);
-        ctx.lineTo(x + 10, y - 2);
-        ctx.lineTo(x + 13, y + 4);
+        ctx.moveTo(x + offset + 5, y + 4);
+        ctx.lineTo(x + offset + treeWidth / 2, y - 2);
+        ctx.lineTo(x + offset + treeWidth - 5, y + 4);
         ctx.fill();
+        });
+      }
+
+      function drawSelectedCharacter(x, y) {
+        const characterDrawers = {
+          yeti: drawYeti,
+          benji: drawBenji,
+          vale: drawVale,
+          timy: drawTimy
+        };
+        characterDrawers[activeCharacter](x, y);
+      }
+
+      function drawArcadeBackground() {
+        ctx.fillStyle = activeGame === "dodge" ? "#101827" : "#090d16";
+        ctx.fillRect(0, 0, gameCanvas.width, gameCanvas.height);
+        ctx.fillStyle = "rgba(255,255,255,.7)";
+        for (let i = 0; i < 16; i++) {
+          const x = (i * 71 + 23) % gameCanvas.width;
+          const y = (i * 37 + 11) % 95;
+          ctx.fillRect(x, y, 2, 2);
+        }
+        ctx.fillStyle = "#cbd5e1";
+        ctx.fillRect(0, 136, gameCanvas.width, 2);
+      }
+
+      let challengeItems = [];
+      let challengeFrame = 0;
+      let challengePlayerX = 228;
+      const pressedKeys = new Set();
+
+      function drawChallengeItem(item) {
+        if (item.kind === "gem") {
+          ctx.save();
+          ctx.shadowColor = "#e879f9";
+          ctx.shadowBlur = 10;
+          ctx.fillStyle = "#f0abfc";
+          ctx.beginPath();
+          ctx.moveTo(item.x, item.y - 9);
+          ctx.lineTo(item.x + 8, item.y);
+          ctx.lineTo(item.x, item.y + 9);
+          ctx.lineTo(item.x - 8, item.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+          return;
+        }
+        if (item.kind === "star") {
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath();
+          for (let point = 0; point < 10; point++) {
+            const radius = point % 2 === 0 ? 7 : 3;
+            const angle = -Math.PI / 2 + point * Math.PI / 5;
+            const x = item.x + Math.cos(angle) * radius;
+            const y = item.y + Math.sin(angle) * radius;
+            if (point === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.closePath();
+          ctx.fill();
+          return;
+        }
+        if (item.kind === "flake") {
+          ctx.fillStyle = "#bae6fd";
+          ctx.beginPath();
+          ctx.arc(item.x, item.y, 5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(item.x - 4, item.y);
+          ctx.lineTo(item.x + 4, item.y);
+          ctx.moveTo(item.x, item.y - 4);
+          ctx.lineTo(item.x, item.y + 4);
+          ctx.stroke();
+        } else {
+          ctx.fillStyle = "#a5f3fc";
+          ctx.beginPath();
+          ctx.moveTo(item.x - 6, item.y - 7);
+          ctx.lineTo(item.x + 6, item.y - 7);
+          ctx.lineTo(item.x, item.y + 9);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      function runArcadeChallenge() {
+        drawArcadeBackground();
+        if (pressedKeys.has("ArrowLeft")) challengePlayerX -= 4;
+        if (pressedKeys.has("ArrowRight")) challengePlayerX += 4;
+        const difficultyTier = getDifficultyTier();
+        const extraRounds = Math.min(Math.max(0, level - 5), 10);
+        challengePlayerX = Math.max(4, Math.min(gameCanvas.width - 28, challengePlayerX));
+        if (activeGame === "catch") {
+          ctx.strokeStyle = "rgba(186, 230, 253, .8)";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(challengePlayerX - 18, 136);
+          ctx.lineTo(challengePlayerX + 42, 136);
+          ctx.stroke();
+        }
+        if (invulnerabilityFrames === 0 || Math.floor(invulnerabilityFrames / 8) % 2 === 0) {
+          drawSelectedCharacter(challengePlayerX, 110);
+        }
+
+        challengeFrame++;
+        bonusFrameCounter++;
+        if (bonusFrameCounter >= BONUS_SPAWN_INTERVAL_FRAMES) {
+          challengeItems.push({
+            x: 12 + Math.random() * (gameCanvas.width - 24),
+            y: -12,
+            kind: "gem"
+          });
+          bonusFrameCounter = 0;
+        }
+
+        const spawnRate = activeGame === "catch"
+          ? Math.max(48, 88 - difficultyTier * 6 - extraRounds)
+          : Math.max(34, 78 - difficultyTier * 6 - extraRounds);
+        if (challengeFrame % spawnRate === 0) {
+          const hazardChance = activeGame === "catch"
+            ? (difficultyTier >= 3 ? (difficultyTier >= 5 ? .32 : .18) : 0)
+            : .22;
+          const bonusChance = difficultyTier >= 4 ? .12 : (difficultyTier >= 3 ? .08 : 0);
+          const kind = Math.random() < hazardChance
+            ? "icicle"
+            : (Math.random() < bonusChance ? "star" : "flake");
+          challengeItems.push({ x: 10 + Math.random() * (gameCanvas.width - 20), y: -8, kind });
+          if (difficultyTier >= 4 && Math.random() < .28) {
+            challengeItems.push({
+              x: 10 + Math.random() * (gameCanvas.width - 20),
+              y: -30,
+              kind: activeGame === "catch" && Math.random() < .4 ? "icicle" : "flake"
+            });
+          }
+        }
+
+        for (let i = challengeItems.length - 1; i >= 0; i--) {
+          const item = challengeItems[i];
+          item.y += activeGame === "catch"
+            ? 1.1 + difficultyTier * .12 + extraRounds * .035
+            : 1.25 + difficultyTier * .28 + extraRounds * .04;
+          if (activeGame === "dodge" && difficultyTier >= 5) {
+            item.x += Math.sin(challengeFrame / 11 + i) * 1.1;
+          }
+          drawChallengeItem(item);
+
+          const catchMode = activeGame === "catch";
+          const overlapsPlayer = item.x > challengePlayerX - (catchMode ? 20 : 2) &&
+            item.x < challengePlayerX + (catchMode ? 46 : 28) &&
+            item.y > (catchMode ? 100 : 103) && item.y < (catchMode ? 145 : 137);
+
+          if (overlapsPlayer) {
+            if (item.kind === "flake" || item.kind === "star" || item.kind === "gem") {
+              const points = item.kind === "gem" ? 10 : (item.kind === "star" ? 5 : 1);
+              challengeItems.splice(i, 1);
+              addPoints(points);
+            } else if (activeGame === "catch") {
+              challengeItems.splice(i, 1);
+              if (invulnerabilityFrames === 0 && loseLife(true)) return;
+            } else {
+              challengeItems.splice(i, 1);
+              if (invulnerabilityFrames === 0 && loseLife(true)) return;
+            }
+            continue;
+          }
+
+          if (item.y > 145) {
+            challengeItems.splice(i, 1);
+          }
+        }
+
+        if (activeGame === "dodge" && challengeFrame % 60 === 0) {
+          addPoints(1);
+        }
       }
 
       function gameLoop() {
         if (!gamePlaying) return;
+        if (updateLevelClock()) return;
+        if (invulnerabilityFrames > 0) invulnerabilityFrames--;
+        if (activeGame !== "jump") {
+          runArcadeChallenge();
+          if (gamePlaying) animationFrameId = requestAnimationFrame(gameLoop);
+          return;
+        }
 
         // Clear and draw background based on level (Dynamic sky atmosphere!)
         if (level === 1) {
@@ -2267,21 +3176,50 @@
           yeti.isJumping = false;
         }
 
-        // Draw character based on selection
-        if (activeCharacter === "yeti") drawYeti(yeti.x, yeti.y);
-        else if (activeCharacter === "benji") drawBenji(yeti.x, yeti.y);
-        else if (activeCharacter === "vale") drawVale(yeti.x, yeti.y);
-        else if (activeCharacter === "timy") drawTimy(yeti.x, yeti.y);
+        if (invulnerabilityFrames === 0 || Math.floor(invulnerabilityFrames / 8) % 2 === 0) {
+          drawSelectedCharacter(yeti.x, yeti.y);
+        }
+
+        bonusFrameCounter++;
+        if (bonusFrameCounter >= BONUS_SPAWN_INTERVAL_FRAMES && !jumpBonus) {
+          jumpBonus = { x: gameCanvas.width, y: 57, kind: "gem" };
+          bonusFrameCounter = 0;
+        }
+        if (jumpBonus) {
+          jumpBonus.x -= gameSpeed;
+          drawChallengeItem(jumpBonus);
+          const collected = yeti.x < jumpBonus.x + 8 &&
+            yeti.x + yeti.width > jumpBonus.x - 8 &&
+            yeti.y < jumpBonus.y + 8 &&
+            yeti.y + yeti.height > jumpBonus.y - 8;
+          if (collected) {
+            jumpBonus = null;
+            addPoints(10);
+          } else if (jumpBonus.x < -10) {
+            jumpBonus = null;
+          }
+        }
 
         // Handle Obstacles
         obstacleTimer++;
-        if (obstacleTimer > 90 + Math.random() * 40) {
-          obstacles.push({
-            x: gameCanvas.width,
-            y: 110,
-            width: 20,
-            height: 24
-          });
+        if (obstacleTimer > Math.max(35, 105 - level * 12 + Math.random() * 35)) {
+          const roll = Math.random();
+          const type = level >= 5 && roll < .2 ? "rock"
+            : (level >= 3 && roll < .45 ? "snowball"
+              : (level >= 2 && roll < .68 ? "pair" : "pine"));
+          const obstacle = { x: gameCanvas.width, y: 110, type, width: 20, height: 24 };
+          if (type === "pair") obstacle.width = 38;
+          if (type === "rock") {
+            obstacle.y = 118;
+            obstacle.width = 28;
+            obstacle.height = 16;
+          }
+          if (type === "snowball") {
+            obstacle.y = 120;
+            obstacle.width = 19;
+            obstacle.height = 18;
+          }
+          obstacles.push(obstacle);
           obstacleTimer = 0;
         }
 
@@ -2290,33 +3228,27 @@
           obs.x -= gameSpeed;
 
           // Draw obstacle
-          drawObstacle(obs.x, obs.y);
+          drawObstacle(obs.x, obs.y, obs.type);
 
           // Collision detection
           if (
             yeti.x < obs.x + obs.width &&
             yeti.x + yeti.width > obs.x &&
             yeti.y < obs.y + obs.height &&
-            yeti.y + yeti.height > obs.y
+            yeti.y + yeti.height > obs.y &&
+            invulnerabilityFrames === 0
           ) {
-            // Collision! Game Over
-            endGame();
-            return;
+            obstacles.splice(i, 1);
+            if (loseLife(true)) return;
+            continue;
           }
 
           // Score counting
           if (obs.x + obs.width < yeti.x && !obs.scored) {
             obs.scored = true;
-            score++;
-            gameScoreText.textContent = score;
-
-            // Progressive levels (every 8 points triggers level up and speed increase!)
-            const newLevel = Math.floor(score / 8) + 1;
-            if (newLevel !== level) {
-              level = newLevel;
-              gameLevelText.textContent = level;
-            }
-            gameSpeed = 3.5 + (level - 1) * 0.6;
+            addPoints(1);
+            const extraRounds = Math.min(Math.max(0, level - 5), 10);
+            gameSpeed = Math.min(8, 3.5 + (getDifficultyTier() - 1) * .65 + extraRounds * .08);
           }
 
           // Remove offscreen
@@ -2328,6 +3260,72 @@
         animationFrameId = requestAnimationFrame(gameLoop);
       }
 
+      function prepareLevel(levelNumber, startProtected) {
+        level = levelNumber;
+        levelScore = 0;
+        levelStartedAt = performance.now();
+        lastDisplayedTime = -1;
+        bonusFrameCounter = 0;
+        jumpBonus = null;
+        obstacleTimer = 0;
+        obstacles = [];
+        challengeItems = [];
+        challengeFrame = 0;
+        challengePlayerX = gameCanvas.width / 2 - 12;
+        yeti.y = 110;
+        yeti.vy = 0;
+        yeti.isJumping = false;
+        invulnerabilityFrames = startProtected ? 60 : 0;
+        const difficultyTier = getDifficultyTier();
+        const extraRounds = Math.min(Math.max(0, level - 5), 10);
+        gameSpeed = Math.min(8, 3.5 + (difficultyTier - 1) * .65 + extraRounds * .08);
+        updateDifficultyStage();
+        updateLevelProgress();
+        updateLevelClock();
+      }
+
+      function startNextLevel() {
+        if (!levelTransitionActive) return;
+        levelTransitionActive = false;
+        levelSummary.hidden = true;
+        level++;
+        prepareLevel(level, true);
+        gamePlaying = true;
+        gameOverlay.classList.add("hidden");
+        gameLoop();
+      }
+
+      function completeCurrentLevel() {
+        if (!gamePlaying) return;
+        gamePlaying = false;
+        levelTransitionActive = true;
+        cancelAnimationFrame(animationFrameId);
+
+        const elapsedMs = Math.max(0, performance.now() - levelStartedAt);
+        const elapsed = Math.max(1, Math.round(elapsedMs / 1000));
+        completedLevelTimeMs += elapsedMs;
+        const bestTimeKey = getLevelBestTimeKey(activeGame, level);
+        const previousBest = Number.parseInt(getStoredItem(bestTimeKey, ""), 10);
+        const isNewBest = !Number.isFinite(previousBest) || elapsed > previousBest;
+        const bestTime = isNewBest ? elapsed : previousBest;
+        if (isNewBest) setStoredItem(bestTimeKey, String(bestTime));
+
+        recordInputContainer.style.display = "none";
+        btnStartGame.style.display = "none";
+        levelSummary.hidden = false;
+        gameOverlayTitle.textContent = `¡Nivel ${level} completado!`;
+        gameOverlaySub.textContent = "¡Lo lograste! El siguiente nivel te espera cuando tú quieras.";
+        levelResult.textContent =
+          `Puntos del nivel: ${levelScore} · Puntos totales: ${score} · Tiempo: ${formatSeconds(elapsed)} · Mejor: ${formatSeconds(bestTime)}${isNewBest ? " · ¡Nuevo récord!" : ""}`;
+        levelContinueHint.textContent = "Tómate un respiro. Continúa cuando estés listo.";
+        btnContinueLevel.textContent = level + 1 === 5
+          ? "Entrar al nivel infinito"
+          : `Seguir al nivel ${level + 1}`;
+        gameOverlay.classList.remove("hidden");
+      }
+
+      btnContinueLevel.addEventListener("click", startNextLevel);
+
       function startJump() {
         if (!gamePlaying) return;
         if (!yeti.isJumping) {
@@ -2337,36 +3335,46 @@
       }
 
       function startGame() {
+        levelTransitionActive = false;
         gamePlaying = true;
         score = 0;
-        level = 1;
-        gameSpeed = 3.5;
-        obstacles = [];
-        obstacleTimer = 0;
-        yeti.y = 110;
-        yeti.vy = 0;
-        yeti.isJumping = false;
+        lives = 1;
+        completedLevelTimeMs = 0;
+        invulnerabilityFrames = 0;
+        gameLivesText.textContent = String(lives);
         gameScoreText.textContent = "0";
-        gameLevelText.textContent = "1";
+        levelSummary.hidden = true;
+        recordInputContainer.style.display = "none";
+        btnStartGame.style.display = "inline-flex";
+        prepareLevel(1, false);
+        pressedKeys.clear();
         gameOverlay.classList.add("hidden");
         gameLoop();
       }
 
       function endGame() {
         gamePlaying = false;
+        levelTransitionActive = false;
         cancelAnimationFrame(animationFrameId);
+        pressedKeys.clear();
+        levelSummary.hidden = true;
+
+        const currentLevelTimeMs = Math.max(0, performance.now() - levelStartedAt);
+        const totalSurvival = Math.floor((completedLevelTimeMs + currentLevelTimeMs) / 1000);
+        const finalStats =
+          `Puntos: ${score} · Tiempo sobrevivido: ${formatSeconds(totalSurvival)} · Nivel alcanzado: ${level}`;
 
         // Check if there is a new high score
         if (score > highscore) {
           recordInputContainer.style.display = "flex";
           btnStartGame.style.display = "none";
           gameOverlayTitle.textContent = "🏆 ¡NUEVO RÉCORD!";
-          gameOverlaySub.textContent = "Puntuación total: " + score;
+          gameOverlaySub.textContent = finalStats;
         } else {
           recordInputContainer.style.display = "none";
           btnStartGame.style.display = "inline-flex";
           gameOverlayTitle.textContent = "¡HAS PERDIDO!";
-          gameOverlaySub.textContent = "Puntuación total: " + score;
+          gameOverlaySub.textContent = finalStats;
           btnStartGame.textContent = "VOLVER A JUGAR";
         }
         
@@ -2376,11 +3384,11 @@
       btnSaveRecord.addEventListener("click", function(e) {
         e.stopPropagation();
         const name = recordNameInput.value.trim() || "Benji";
-        
+        const gameInfo = GAME_INFO[activeGame];
         highscore = score;
         highscoreName = name;
-        setStoredItem(GAME_HIGHSCORE_KEY, highscore);
-        setStoredItem(GAME_HIGH_NAME_KEY, highscoreName);
+        setStoredItem(gameInfo.highScoreKey, highscore);
+        setStoredItem(gameInfo.highNameKey, highscoreName);
         
         // Update stats bar text
         gameHighScoreText.textContent = `${highscore} (${highscoreName})`;
@@ -2389,7 +3397,7 @@
         recordInputContainer.style.display = "none";
         btnStartGame.style.display = "inline-flex";
         btnStartGame.textContent = "JUGAR DE NUEVO";
-        gameOverlayTitle.textContent = "Yeti Jump";
+        gameOverlayTitle.textContent = gameInfo.title;
         gameOverlaySub.textContent = `Récord guardado para ${name}!`;
       });
 
@@ -2411,25 +3419,54 @@
       });
 
       gameCanvas.addEventListener("touchstart", function (e) {
-        e.preventDefault();
-        startJump();
-      });
-
-      gameCanvas.addEventListener("mousedown", function (e) {
-        startJump();
-      });
-
-      window.addEventListener("keydown", function (e) {
-        if (e.code === "Space") {
-          // Prevent standard page scroll
-          if (document.activeElement.tagName !== "TEXTAREA" && document.activeElement.tagName !== "INPUT") {
-            e.preventDefault();
-            startJump();
-          }
+        if (activeGame === "jump") {
+          e.preventDefault();
+          startJump();
         }
       });
 
+      gameCanvas.addEventListener("pointermove", function (event) {
+        if (!gamePlaying || activeGame === "jump") return;
+        const bounds = gameCanvas.getBoundingClientRect();
+        const pointerX = ((event.clientX - bounds.left) / bounds.width) * gameCanvas.width;
+        challengePlayerX = Math.max(4, Math.min(gameCanvas.width - 28, pointerX - 12));
+      });
+
+      gameCanvas.addEventListener("pointerdown", function (event) {
+        if (!gamePlaying || activeGame === "jump") return;
+        const bounds = gameCanvas.getBoundingClientRect();
+        const pointerX = ((event.clientX - bounds.left) / bounds.width) * gameCanvas.width;
+        challengePlayerX = Math.max(4, Math.min(gameCanvas.width - 28, pointerX - 12));
+      });
+
+      window.addEventListener("keydown", function (e) {
+        const target = e.target;
+        const isEditing = target && (target.tagName === "TEXTAREA" || target.tagName === "INPUT");
+        if (isEditing || !gamePlaying) return;
+
+        if (activeGame === "jump" && (e.code === "Space" || e.code === "ArrowUp")) {
+          e.preventDefault();
+          startJump();
+        } else if (activeGame !== "jump" && (e.code === "ArrowLeft" || e.code === "ArrowRight")) {
+          e.preventDefault();
+          pressedKeys.add(e.code);
+        }
+      });
+
+      window.addEventListener("keyup", function (e) {
+        pressedKeys.delete(e.code);
+      });
+
+      window.addEventListener("blur", function () {
+        pressedKeys.clear();
+      });
+
       // Render default start game preview
+      updateCharSelectorUI();
+      refreshHighScore();
+      updateDifficultyStage();
+      setActiveScreen(location.hash === "#mi-yeti" ? "config" : "games", false);
+      gameControlsHint.textContent = GAME_INFO[activeGame].instructions;
       redrawStartScreen();
 
       // --- Core Event Bindings ---
